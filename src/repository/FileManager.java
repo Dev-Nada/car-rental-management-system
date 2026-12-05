@@ -7,9 +7,7 @@ import java.io.FileWriter;
 import java.io.BufferedReader;
 import java.util.ArrayList;
 
-public class FileManager {
-
-//static : main من  object نقدر نشغّل الميثود من غير ما ننشئ 
+public class FileManager{
 
     public static void createFile(String fileName){
 File file = new File("data/" + fileName);
@@ -20,11 +18,11 @@ try{ if( file.createNewFile()){
     System.out.println(" file already exists!");
 }
 
-}//end try
+}
 
 catch (IOException e) {
     System.out.println("An error occurred: " + e.getMessage());
-     //الجيت ماسيدج دي بتوضح بالتفصيل ايه الايرور اللي حصل
+ 
 }
     }
 
@@ -87,9 +85,6 @@ try {
     File file= new File("data/"+ fileName);
     return file.exists();
  }
-
-//ArrayList: قائمة تقدر تخزن فيها عناصر، وحجمها بيزيد أو يقل حسب الحاجة
-//<String>: String  معناها إن العناصر اللي جوه القائمة من نوع 
 
     public static ArrayList<String> readAllLines( String fileName){
 
