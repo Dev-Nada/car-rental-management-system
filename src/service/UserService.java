@@ -10,11 +10,9 @@ public class UserService {
     public User findUser (String username){
        ArrayList<String> users = FileManager.readAllLines("users.txt");
            for( String line : users){
-           //split(","): "Ahmed,123,Admin" بتقسّم السطر عند كل فاصلة ، فمثلًا  بتبقى 3 أجزاء.
             String [] data= line.split(",");
 
            if( data.length == 3 && data[0].equals(username)){
-           // return new User(data[0], data[1], data[2]);
            if(data[2].equals("Admin") ){
             return new Admin(data[0], data[1]);
            } else if( data[2].equals("Employee")) {
