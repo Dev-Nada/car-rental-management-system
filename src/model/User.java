@@ -40,7 +40,7 @@ public class User {
 
     public boolean checkPassword( String password){
 return  this.password != null &&this.password.equals(password);
-//.equals(): Strings بنستخدمها لمقارنة محتوى الـ 
+
 
     }
 
