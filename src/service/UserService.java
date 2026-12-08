@@ -5,6 +5,10 @@ import model.*;
 import java.util.ArrayList;
 
 public class UserService {
+    private UserRepository userRepository;
+    public UserService(UserRepository userRepository){
+        this.userRepository=userRepository;
+    }
 
 
     public User findUser (String username){

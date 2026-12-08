@@ -2,10 +2,17 @@ package model;
 
 
 public class User {
+    private int userid;
     private String username;
     private String password;
     private String role;
 
+    public int getUserid(){
+        return userid;
+    }
+    public void setUserid(int userid){
+        this.userid=userid;
+    }
     public String getUsername() {
         return username;
     }
@@ -30,7 +37,8 @@ public class User {
     }
 
 
-    public User(String username, String password, String role) {
+    public User(String username,int userid, String password, String role) {
+        this.userid=userid;
         this.username = username;
         this.password = password;
         this.role = role;

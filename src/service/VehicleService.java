@@ -1,5 +1,6 @@
 package service;
 
+public class VehicleService {
 import model.*;
 import repository.VehicleRepository;
 import java.util.*;
