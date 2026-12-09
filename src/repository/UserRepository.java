@@ -1,6 +1,7 @@
 package repository;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.ArrayList;
 import java.io.File;
@@ -13,7 +14,7 @@ import model.Customer;
 
 public class UserRepository {
     private ArrayList<User> users = new ArrayList<>();
-    private String usersfile = "users.txt";
+    private String usersfile = "data/users.txt";
 
     public UserRepository() {
         loadData();
@@ -33,70 +34,74 @@ public class UserRepository {
     }
 
     public void loadData() {
-        try {
-            File file = new File(usersfile);
-            Scanner scanner = new Scanner(file);
+        users.clear();
+        File file = new File(usersfile);
+        if (!file.exists()) {
+            return;
+        }
 
+        try (Scanner scanner = new Scanner(file)) {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
+                if (line == null || line.trim().isEmpty()) {
+                    continue;
+                }
+
                 String[] data = line.split(",");
-
-                if (data.length == 7) {
-
-                    Employee employee = new Employee(
-                            data[1],
-                            Integer.parseInt(data[0]),
-                            data[2],
-                            data[3],
-                            Double.parseDouble(data[4]),
-                            LocalDate.parse(data[5]),
-                            LocalDate.parse(data[6]));
-
-                    users.add(employee);
+                for (int i = 0; i < data.length; i++) {
+                    data[i] = data[i].trim();
                 }
 
-                else if (data.length == 8) {
-
-                    Customer customer = new Customer(
-                            data[1],
-                            Integer.parseInt(data[0]),
-                            data[2],
-                            data[3],
-                            data[4],
-                            data[5],
-                            data[6],
-                            Integer.parseInt(data[7]));
-
-                    users.add(customer);
-                }
-
-                else if (data.length == 4) {
-
-                    User user = new User(
-                            data[1],
-                            Integer.parseInt(data[0]),
-                            data[2],
-                            data[3]);
-
-                    users.add(user);
+                try {
+                    if (data.length == 7) {
+                        Employee employee = new Employee(
+                                data[1],
+                                Integer.parseInt(data[0]),
+                                data[2],
+                                data[3],
+                                Double.parseDouble(data[4]),
+                                LocalDate.parse(data[5]),
+                                LocalDate.parse(data[6]));
+                        users.add(employee);
+                    } else if (data.length == 8) {
+                        Customer customer = new Customer(
+                                data[1],
+                                Integer.parseInt(data[0]),
+                                data[2],
+                                data[3],
+                                data[4],
+                                data[5],
+                                data[6],
+                                Integer.parseInt(data[7]));
+                        users.add(customer);
+                    } else if (data.length == 4) {
+                        User user = new User(
+                                data[1],
+                                Integer.parseInt(data[0]),
+                                data[2],
+                                data[3]);
+                        users.add(user);
+                    }
+                } catch (NumberFormatException | DateTimeParseException | IndexOutOfBoundsException e) {
+                    System.out.println("Skipping invalid user record: " + line);
                 }
             }
-
-            scanner.close();
         } catch (FileNotFoundException e) {
             System.out.println("Users file not found.");
         }
     }
 
     public void saveData() {
-        try {
-            PrintWriter writer = new PrintWriter(usersfile);
+        File file = new File(usersfile);
+        File parentDir = file.getParentFile();
+        if (parentDir != null && !parentDir.exists()) {
+            parentDir.mkdirs();
+        }
 
+        try (PrintWriter writer = new PrintWriter(file)) {
             for (User user : users) {
-
                 if (user instanceof Employee) {
                     Employee employee = (Employee) user;
-
                     writer.println(user.getUserid() + ","
                             + user.getUsername() + ","
                             + user.getPassword() + ","
@@ -104,11 +109,8 @@ public class UserRepository {
                             + employee.getSalary() + ","
                             + employee.getHireDate() + ","
                             + employee.getBirthDate());
-                }
-
-                else if (user instanceof Customer) {
+                } else if (user instanceof Customer) {
                     Customer customer = (Customer) user;
-
                     writer.println(user.getUserid() + ","
                             + user.getUsername() + ","
                             + user.getPassword() + ","
@@ -117,23 +119,23 @@ public class UserRepository {
                             + customer.getAddress() + ","
                             + customer.getDrivingLicense() + ","
                             + customer.getNumberOfRentals());
-                }
-
-                else {
+                } else {
                     writer.println(user.getUserid() + ","
                             + user.getUsername() + ","
                             + user.getPassword() + ","
                             + user.getRole());
                 }
             }
-
-            writer.close();
         } catch (FileNotFoundException e) {
             System.out.println("Error saving users.");
         }
     }
 
     public void addUser(User user) {
+        if (user == null) {
+            System.out.println("User cannot be null");
+            return;
+        }
         if (user.getUsername() == null || user.getUsername().isBlank()
                 || user.getPassword() == null || user.getPassword().isBlank()
                 || user.getRole() == null || user.getRole().isBlank()) {
@@ -146,7 +148,6 @@ public class UserRepository {
         }
         users.add(user);
         saveData();
-
     }
 
     public void deleteUser(int userid) {
@@ -160,6 +161,11 @@ public class UserRepository {
     }
 
     public void updateUser(int userid, User updatedUser) {
+        if (updatedUser == null) {
+            System.out.println("Updated user cannot be null");
+            return;
+        }
+
         User user = findById(userid);
 
         if (user == null) {
@@ -182,9 +188,7 @@ public class UserRepository {
             employee.setSalary(updatedEmployee.getSalary());
             employee.setHireDate(updatedEmployee.getHireDate());
             employee.setBirthDate(updatedEmployee.getBirthDate());
-        }
-
-        else if (user instanceof Customer && updatedUser instanceof Customer) {
+        } else if (user instanceof Customer && updatedUser instanceof Customer) {
             Customer customer = (Customer) user;
             Customer updatedCustomer = (Customer) updatedUser;
 
@@ -197,5 +201,4 @@ public class UserRepository {
         saveData();
         System.out.println("User updated successfully");
     }
-
 }

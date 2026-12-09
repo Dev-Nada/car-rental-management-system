@@ -1,6 +1,5 @@
 package service;
 
-public class VehicleService {
 import model.*;
 import repository.VehicleRepository;
 import java.util.*;
@@ -45,8 +44,8 @@ public class VehicleService {
         keyword = keyword.toLowerCase().trim();
         for (Vehicle v : repository.getAll()) {
             if (v.getId().toLowerCase().contains(keyword)
-                || v.getBrand().toLowerCase().contains(keyword)
-                || v.getModel().toLowerCase().contains(keyword))
+                    || v.getBrand().toLowerCase().contains(keyword)
+                    || v.getModel().toLowerCase().contains(keyword))
                 result.add(v);
         }
         return result;

@@ -1,7 +1,7 @@
 package model;
 
 public class Vehicle {
-        private final String Id;
+    private final String Id;
     private String brand;
     private String model;
     private int year;

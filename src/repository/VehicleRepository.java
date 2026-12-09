@@ -15,17 +15,14 @@ public class VehicleRepository {
     private String vehiclesFile = "vehicles.txt";
     private String typesFile = "vehicle_types.txt";
 
-    // Constructor
     public VehicleRepository() {
         loadData();
     }
 
-    // Display all vehicles
     public List<Vehicle> getAll() {
         return new ArrayList<>(vehicles);
     }
 
-    // Find vehicle by ID
     public Vehicle findById(String id) {
         for (Vehicle v : vehicles) {
             if (v.getId().equals(id)) {
@@ -35,13 +32,11 @@ public class VehicleRepository {
         return null;
     }
 
-    // Add vehicle
     public void save(Vehicle v) {
         vehicles.add(v);
         saveVehicles();
     }
 
-    // Update vehicle
     public void update(Vehicle v) {
         int index = vehicles.indexOf(findById(v.getId()));
 
@@ -51,18 +46,15 @@ public class VehicleRepository {
         }
     }
 
-    // Delete vehicle
     public void delete(String id) {
         vehicles.remove(findById(id));
         saveVehicles();
     }
 
-    // Display all vehicle types
     public List<VehicleType> getAllTypes() {
         return new ArrayList<>(types);
     }
 
-    // Find vehicle type by ID
     public VehicleType findTypeById(String id) {
         for (VehicleType t : types) {
             if (t.getTypeId().equals(id)) {
@@ -72,13 +64,11 @@ public class VehicleRepository {
         return null;
     }
 
-    // Add vehicle type
     public void saveType(VehicleType t) {
         types.add(t);
         saveTypes();
     }
 
-    // Update vehicle type
     public void updateType(VehicleType t) {
         VehicleType oldType = findTypeById(t.getTypeId());
 
@@ -88,13 +78,11 @@ public class VehicleRepository {
         }
     }
 
-    // Delete vehicle type
     public void deleteType(String id) {
         types.remove(findTypeById(id));
         saveTypes();
     }
 
-    // Read data from files
     private void loadData() {
 
         if (FileManager.fileExists(typesFile)) {
@@ -134,7 +122,6 @@ public class VehicleRepository {
         }
     }
 
-    // Save vehicles to file
     private void saveVehicles() {
 
         String data = "";
@@ -152,7 +139,6 @@ public class VehicleRepository {
         FileManager.writeFile(vehiclesFile, data);
     }
 
-    // Save vehicle types to file
     private void saveTypes() {
 
         String data = "";
