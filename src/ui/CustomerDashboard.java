@@ -31,9 +31,6 @@ public class CustomerDashboard extends JFrame {
         setVisible(true);
     }
 
-
-
-
 private void createComponents(){
 JPanel mainPanel = new JPanel();
 mainPanel.setLayout(new BorderLayout(10, 10));
