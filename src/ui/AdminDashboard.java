@@ -18,8 +18,7 @@ public class AdminDashboard extends JFrame{
     private AuthService authService;
     private AuthorizationService authorizationService;
 
-    public AdminDashboard(User user, AuthService authService,
-                          AuthorizationService authorizationService) {
+    public AdminDashboard(User user, AuthService authService, AuthorizationService authorizationService) {
 
         this.user = user;
         this.authService = authService;
@@ -53,14 +52,39 @@ public class AdminDashboard extends JFrame{
             "Welcome, " + user.getUsername(),
             SwingConstants.CENTER
         );
+
+        JButton manageUsersButton= new JButton(" Manage Users");
+        JButton manageVehiclesButton = new JButton("Manage Vehicles ");
+        JButton manageTypesButton = new JButton("Manage Vehicles Type ");
+        JButton reportsButton = new JButton(" View Reports ");
+
+
+        manageUsersButton.setEnabled(authorizationService.canManageUsers(user));
+        manageTypesButton.setEnabled(authorizationService.canManageVehicleTypes(user));
+        manageVehiclesButton.setEnabled(authorizationService.canManageVehicles(user));
+        reportsButton.setEnabled(authorizationService.canViewReports(user));
+
+
+
+
+
+
+
+
+
+
 JButton logoutButton = new JButton("Logout");
 
-        JPanel centerPanel = new JPanel(new GridLayout(2, 1, 10, 10));
-        centerPanel.add(titleLabel);
-        centerPanel.add(welcomeLabel);
-
-        mainPanel.add(centerPanel, BorderLayout.CENTER);
-        mainPanel.add(logoutButton, BorderLayout.SOUTH);
+        JPanel centerPanel = new JPanel(new GridLayout(6, 1, 10, 10));
+       
+        centerPanel.add( titleLabel );
+        centerPanel.add( welcomeLabel );
+        centerPanel.add( manageUsersButton );
+        centerPanel.add( manageVehiclesButton );
+        centerPanel.add( manageTypesButton );
+        centerPanel.add(reportsButton);
+         mainPanel.add(centerPanel, BorderLayout.CENTER);
+         mainPanel.add(logoutButton, BorderLayout.SOUTH);
 
         logoutButton.addActionListener(new ActionListener() {
             @Override
