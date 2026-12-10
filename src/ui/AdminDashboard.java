@@ -65,15 +65,7 @@ public class AdminDashboard extends JFrame{
         reportsButton.setEnabled(authorizationService.canViewReports(user));
 
 
-
-
-
-
-
-
-
-
-JButton logoutButton = new JButton("Logout");
+        JButton logoutButton = new JButton("Logout");
 
         JPanel centerPanel = new JPanel(new GridLayout(6, 1, 10, 10));
        
