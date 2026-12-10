@@ -1,6 +1,8 @@
 package repository;
 
+import model.Customer;
 import model.Rental;
+import model.User;
 import model.Vehicle;
 
 import java.time.LocalDate;
@@ -12,14 +14,23 @@ public class RentalRepository {
 
     private final ArrayList<Rental> rentals = new ArrayList<>();
     private final VehicleRepository vehicleRepository;
+    private final UserRepository userRepository;
 
     public RentalRepository() {
         this.vehicleRepository = null;
+        this.userRepository = null;
         loadData();
     }
 
     public RentalRepository(VehicleRepository vehicleRepository) {
         this.vehicleRepository = vehicleRepository;
+        this.userRepository = null;
+        loadData();
+    }
+
+    public RentalRepository(VehicleRepository vehicleRepository, UserRepository userRepository) {
+        this.vehicleRepository = vehicleRepository;
+        this.userRepository = userRepository;
         loadData();
     }
 
@@ -123,30 +134,43 @@ public class RentalRepository {
             return null;
         }
 
-        String rentalId = parts[0].trim();
-        String vehicleId = parts[2].trim();
-        LocalDate startDate = LocalDate.parse(parts[3].trim());
-        LocalDate expectedReturnDate = LocalDate.parse(parts[4].trim());
-        LocalDate actualReturnDate = ("null".equalsIgnoreCase(parts[5].trim()) || parts[5].trim().isEmpty())
-                ? null
-                : LocalDate.parse(parts[5].trim());
-        double dailyPrice = Double.parseDouble(parts[6].trim());
-        double totalCost = Double.parseDouble(parts[7].trim());
+        try {
+            String rentalId = parts[0].trim();
+            String customerIdStr = parts[1].trim();
+            String vehicleId = parts[2].trim();
+            LocalDate startDate = LocalDate.parse(parts[3].trim());
+            LocalDate expectedReturnDate = LocalDate.parse(parts[4].trim());
+            LocalDate actualReturnDate = ("null".equalsIgnoreCase(parts[5].trim()) || parts[5].trim().isEmpty())
+                    ? null
+                    : LocalDate.parse(parts[5].trim());
+            double dailyPrice = Double.parseDouble(parts[6].trim());
+            double totalCost = Double.parseDouble(parts[7].trim());
 
-        Vehicle vehicle = (vehicleRepository != null && !vehicleId.isEmpty())
-                ? vehicleRepository.findById(vehicleId)
-                : null;
+            Customer customer = null;
+            if (userRepository != null && !customerIdStr.isEmpty()) {
+                User user = userRepository.findById(Integer.parseInt(customerIdStr));
+                if (user instanceof Customer) {
+                    customer = (Customer) user;
+                }
+            }
 
-        Rental rental = new Rental(
-                rentalId,
-                null,
-                vehicle,
-                startDate,
-                expectedReturnDate,
-                dailyPrice,
-                totalCost
-        );
-        rental.setActualReturnDate(actualReturnDate);
-        return rental;
+            Vehicle vehicle = (vehicleRepository != null && !vehicleId.isEmpty())
+                    ? vehicleRepository.findById(vehicleId)
+                    : null;
+
+            Rental rental = new Rental(
+                    rentalId,
+                    customer,
+                    vehicle,
+                    startDate,
+                    expectedReturnDate,
+                    dailyPrice,
+                    totalCost
+            );
+            rental.setActualReturnDate(actualReturnDate);
+            return rental;
+        } catch (Exception e) {
+            return null;
+        }
     }
 }
