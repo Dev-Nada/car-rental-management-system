@@ -34,7 +34,6 @@ private  AuthService authService;
 
 
 }
-
 private void handleLogin() {
 
     String username = usernameField.getText();
@@ -46,14 +45,28 @@ private void handleLogin() {
 
         messageLabel.setText("Login successful!");
 
+        if (authorizationService.isAdmin(user)) {
+
+            new AdminDashboard(user, authService, authorizationService);
+
+        } else if (authorizationService.isEmployee(user)) {
+
+            new EmployeeDashboard(user, authService, authorizationService);
+
+        } else if (authorizationService.isCustomer(user)) {
+
+            new CustomerDashboard(user, authService, authorizationService);
+
+        }
+
+        dispose();
+
     } else {
 
         messageLabel.setText("Invalid username or password!");
 
     }
 }
-
-
 
  private void createComponents(){
 
@@ -92,7 +105,9 @@ public void actionPerformed(ActionEvent e) {
 }
 
 } 
-);
+) ;
+
+
 
 
 
