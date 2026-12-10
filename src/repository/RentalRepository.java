@@ -2,6 +2,7 @@ package repository;
 
 import model.Customer;
 import model.Rental;
+import model.RentalStatus;
 import model.User;
 import model.Vehicle;
 
@@ -57,6 +58,9 @@ public class RentalRepository {
         if (findById(rental.getRentalId()) != null) {
             return false;
         }
+        if (rental.getStatus() == null) {
+            rental.setStatus(RentalStatus.Active);
+        }
         rentals.add(rental);
         saveRentals();
         return true;
@@ -65,6 +69,13 @@ public class RentalRepository {
     public boolean update(Rental updatedRental) {
         if (updatedRental == null || updatedRental.getRentalId() == null) {
             return false;
+        }
+        if (updatedRental.getStatus() == null) {
+            updatedRental.setStatus(
+                    updatedRental.getActualReturnDate() != null
+                            ? RentalStatus.Completed
+                            : RentalStatus.Active
+            );
         }
 
         for (int i = 0; i < rentals.size(); i++) {
@@ -117,6 +128,9 @@ public class RentalRepository {
         String actualReturn = (rental.getActualReturnDate() != null)
                 ? rental.getActualReturnDate().toString()
                 : "null";
+        RentalStatus status = (rental.getStatus() != null)
+                ? rental.getStatus()
+                : (rental.getActualReturnDate() != null ? RentalStatus.Completed : RentalStatus.Active);
 
         return rental.getRentalId() + "|"
                 + customerId + "|"
@@ -125,7 +139,8 @@ public class RentalRepository {
                 + rental.getExpectedReturnDate() + "|"
                 + actualReturn + "|"
                 + rental.getDailyPrice() + "|"
-                + rental.getTotalCost();
+                + rental.getTotalCost() + "|"
+                + status.name();
     }
 
     private Rental fromFileLine(String line) {
@@ -145,6 +160,13 @@ public class RentalRepository {
                     : LocalDate.parse(parts[5].trim());
             double dailyPrice = Double.parseDouble(parts[6].trim());
             double totalCost = Double.parseDouble(parts[7].trim());
+
+            RentalStatus status;
+            if (parts.length >= 9 && !parts[8].trim().isEmpty()) {
+                status = RentalStatus.valueOf(parts[8].trim());
+            } else {
+                status = (actualReturnDate != null) ? RentalStatus.Completed : RentalStatus.Active;
+            }
 
             Customer customer = null;
             if (userRepository != null && !customerIdStr.isEmpty()) {
@@ -168,6 +190,7 @@ public class RentalRepository {
                     totalCost
             );
             rental.setActualReturnDate(actualReturnDate);
+            rental.setStatus(status);
             return rental;
         } catch (Exception e) {
             return null;
