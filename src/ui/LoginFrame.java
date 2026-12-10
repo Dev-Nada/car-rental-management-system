@@ -105,14 +105,7 @@ public void actionPerformed(ActionEvent e) {
 }
 
 } 
-) ;
-
-
-
-
-
-
-
+);
 
 mainpanel.add( titLabel);
 mainpanel.add( usernamePanel);
@@ -121,8 +114,6 @@ mainpanel.add( loginButton);
 mainpanel.add( messageLabel);
 
 add(mainpanel);
-
-
 
  }
 
