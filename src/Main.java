@@ -11,18 +11,22 @@ public class Main {
 
     public static void main(String[] args) {
 
-        SwingUtilities.invokeLater(() -> {
+SwingUtilities.invokeLater(new Runnable() {
+    @Override
+    public void run() {
 
-            UserRepository userRepository = new UserRepository();
+        UserRepository userRepository = new UserRepository();
 
-            UserService userService = new UserService(userRepository);
+        UserService userService = new UserService(userRepository);
 
-            AuthService authService = new AuthService(userService);
+        AuthService authService = new AuthService(userService);
 
-            AuthorizationService authorizationService =
-                    new AuthorizationService();
+        AuthorizationService authorizationService =
+                new AuthorizationService();
 
-            new LoginFrame(authService, authorizationService);
-        });
+        new LoginFrame(authService, authorizationService);
+    }
+});
+       
     }
 }
