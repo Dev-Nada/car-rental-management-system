@@ -29,66 +29,65 @@ createComponents();
 
     
 private void createComponents(){
+
 JPanel mainPanel = new JPanel();
-mainPanel.setLayout(new BorderLayout(10, 10));
-mainPanel.setBorder( BorderFactory.createEmptyBorder(30, 30, 30,30));
+
+ mainPanel.setLayout(new BorderLayout(10, 10));
+ mainPanel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
+ JLabel titleLabel = new JLabel("Employee Dashboard", SwingConstants.CENTER);
+ JLabel welcomeLabel = new JLabel("Welcome, " + user.getUsername(), SwingConstants.CENTER);
+ JTabbedPane tabbedPane = new JTabbedPane();
+
+JPanel dashboardPanel = new JPanel();
+JPanel searchPanel = new JPanel();
+JPanel availabilityPanel = new JPanel();
+JPanel createRentalPanel = new JPanel();
+JPanel manageRentalPanel = new JPanel();
+JPanel returnVehiclePanel = new JPanel();
+JPanel updateStatusPanel = new JPanel();
 
 
-    JLabel titleLabel = new JLabel( "Employee Dashboard",SwingConstants.CENTER );
+ dashboardPanel.add(titleLabel);
+ dashboardPanel.add(welcomeLabel);
+tabbedPane.addTab("Dashboard", dashboardPanel);
 
-    JLabel welcomeLabel = new JLabel("Welcome, " + user.getUsername(), SwingConstants.CENTER);
+if (authorizationService.canSearchVehicles(user)) {
+    tabbedPane.addTab("Search Vehicles", searchPanel);}
 
-    JButton searchVehiclesButton = new JButton("Search Vehicles");
-    JButton viewAvailabilityButton = new JButton("View Vehicle Availability");
-    JButton createRentalButton = new JButton("Create Rental");
-    JButton modifyRentalButton = new JButton("Modify / Cancel Rental");
-    JButton returnVehicleButton = new JButton("Return Vehicle");
-    JButton updateStatusButton = new JButton("Update Vehicle Status");
+if (authorizationService.canViewVehicleAvailability(user)) {
+    tabbedPane.addTab("Availability", availabilityPanel); }
 
-    searchVehiclesButton.setEnabled( authorizationService.canSearchVehicles(user));
+if (authorizationService.canCreateRental(user)) {
+    tabbedPane.addTab("Create Rental", createRentalPanel);
+   }
 
-   viewAvailabilityButton.setEnabled(authorizationService.canViewVehicleAvailability(user));
+if (authorizationService.canModifyOrCancelRental(user)) {
+    tabbedPane.addTab("Modify / Cancel Rental", manageRentalPanel);
+  }
 
-   createRentalButton.setEnabled(authorizationService.canCreateRental(user));
+if (authorizationService.canReturnVehicle(user)) {
+    tabbedPane.addTab("Return Vehicle", returnVehiclePanel);
+ }
 
-   modifyRentalButton.setEnabled(authorizationService.canModifyOrCancelRental(user));
+if (authorizationService.canUpdateVehicleStatus(user)) {
+    tabbedPane.addTab("Update Vehicle Status", updateStatusPanel);
+}
 
-    returnVehicleButton.setEnabled(authorizationService.canReturnVehicle(user));
-
-    updateStatusButton.setEnabled( authorizationService.canUpdateVehicleStatus(user));
+mainPanel.add(tabbedPane, BorderLayout.CENTER);
 
 
 JButton logoutButton = new JButton("Logout");
-JPanel centerPanel = new JPanel(new GridLayout(8, 1, 10, 10));
-
-
-    centerPanel.add(titleLabel);
-    centerPanel.add(welcomeLabel);
-    centerPanel.add(searchVehiclesButton);
-    centerPanel.add(viewAvailabilityButton);
-    centerPanel.add(createRentalButton);
-    centerPanel.add(modifyRentalButton);
-    centerPanel.add(returnVehicleButton);
-    centerPanel.add(updateStatusButton);
-
-    mainPanel.add(centerPanel, BorderLayout.CENTER);
-    mainPanel.add(logoutButton, BorderLayout.SOUTH);
 
    logoutButton.addActionListener(new ActionListener() {
-    @Override
-    public void actionPerformed(ActionEvent e) {
-
-        authService.logout();
-
-        dispose();
-
-        new LoginFrame(authService, authorizationService);
-    }
-});
-
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            authService.logout();
+            dispose();
+            new LoginFrame(authService, authorizationService);
+        }
+    });
+     mainPanel.add(logoutButton, BorderLayout.SOUTH);
     add(mainPanel);
-
-
 
 }
 
