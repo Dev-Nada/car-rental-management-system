@@ -35,32 +35,34 @@ private void createComponents(){
 JPanel mainPanel = new JPanel();
 mainPanel.setLayout(new BorderLayout(10, 10));
 mainPanel.setBorder( BorderFactory.createEmptyBorder(30, 30, 30,30));
-JLabel titlelabel = new JLabel("Customer Dashboard ", SwingConstants.CENTER);
 
-   JLabel welcomeLabel = new JLabel( "Welcome, " + user.getUsername(), SwingConstants.CENTER);
-   JButton searchVehiclesButton = new JButton("Search Vehicles");
-    JButton viewAvailabilityButton = new JButton("View Vehicle Availability");
-    JButton updateProfileButton = new JButton("Update Profile");
+JLabel titleLabel = new JLabel("Customer Dashboard", SwingConstants.CENTER);
+ JLabel welcomeLabel = new JLabel( "Welcome, " + user.getUsername(), SwingConstants.CENTER);
+ JTabbedPane tabbedPane = new JTabbedPane();
 
-    searchVehiclesButton.setEnabled(authorizationService.canSearchVehicles(user) );
+   JPanel dashboardPanel = new JPanel(new GridLayout(2, 1, 10, 10));
+    JPanel searchPanel = new JPanel();
+    JPanel availabilityPanel = new JPanel();
+    JPanel updateProfilePanel = new JPanel();
 
-    viewAvailabilityButton.setEnabled( authorizationService.canViewVehicleAvailability(user));
+dashboardPanel.add(titleLabel);
+dashboardPanel.add(welcomeLabel);
+tabbedPane.addTab("Dashboard", dashboardPanel);
+if (authorizationService.canSearchVehicles(user)) {
+        tabbedPane.addTab("Search Vehicles", searchPanel);
+    }
 
-    updateProfileButton.setEnabled( authorizationService.canUpdateProfile(user));
+    if (authorizationService.canViewVehicleAvailability(user)) {
+        tabbedPane.addTab("Vehicle Availability", availabilityPanel);
+    }
+
+    if (authorizationService.canUpdateProfile(user)) {
+        tabbedPane.addTab("Update Profile", updateProfilePanel);
+    }
+
+    mainPanel.add(tabbedPane, BorderLayout.CENTER);
 
     JButton logoutButton = new JButton("Logout");
-
-    JPanel centerPanel = new JPanel(new GridLayout(5, 1, 10, 10));
-
-    centerPanel.add(titlelabel);
-    centerPanel.add(welcomeLabel);
-    centerPanel.add(searchVehiclesButton);
-    centerPanel.add(viewAvailabilityButton);
-    centerPanel.add(updateProfileButton);
-
-
-    mainPanel.add(centerPanel, BorderLayout.CENTER);
-    mainPanel.add(logoutButton, BorderLayout.SOUTH);
 
     logoutButton.addActionListener(new ActionListener() {
         @Override
@@ -71,9 +73,10 @@ JLabel titlelabel = new JLabel("Customer Dashboard ", SwingConstants.CENTER);
         }
     });
 
+    mainPanel.add(logoutButton, BorderLayout.SOUTH);
+
     add(mainPanel);
 
 }
-
 
 }
