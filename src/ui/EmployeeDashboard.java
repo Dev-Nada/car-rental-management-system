@@ -1,83 +1,85 @@
+
 package ui;
 
 import model.User;
-import repository.VehicleRepository;
 import service.AuthService;
 import service.AuthorizationService;
-import service.VehicleAvailabilityService;
-import service.VehicleSearchService;
 
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class EmployeeDashboard extends JFrame {
 
-    private User user;
-    private AuthService authService;
-    private AuthorizationService authorizationService;
-    private VehicleRepository vehicleRepository;
-    private VehicleSearchService vehicleSearchService;
-    private VehicleAvailabilityService vehicleAvailabilityService;
+    private final User user;
+    private final AuthService authService;
+    private final AuthorizationService authorizationService;
 
-    public EmployeeDashboard(User user, AuthService authService, AuthorizationService authorizationService) {
-        this(user, authService, authorizationService, null, null, null);
-    }
+    public EmployeeDashboard(User user, AuthService authService,
+            AuthorizationService authorizationService) {
 
-    public EmployeeDashboard(User user,
-            AuthService authService,
-            AuthorizationService authorizationService,
-            VehicleRepository vehicleRepository,
-            VehicleSearchService vehicleSearchService,
-            VehicleAvailabilityService vehicleAvailabilityService) {
         this.user = user;
         this.authService = authService;
         this.authorizationService = authorizationService;
-        this.vehicleRepository = vehicleRepository;
-        this.vehicleSearchService = vehicleSearchService;
-        this.vehicleAvailabilityService = vehicleAvailabilityService;
 
-        setTitle("Employee Dashboard");
-        setSize(850, 520);
+        setTitle("Car Rental System - Employee Dashboard");
+        setSize(900, 550);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+
         createComponents();
+
         setVisible(true);
     }
 
-    private JPanel buildVehicleSearchTab() {
-        if (vehicleRepository != null && vehicleSearchService != null && vehicleAvailabilityService != null) {
-            return new VehicleSearchPanel(
-                    vehicleRepository,
-                    vehicleSearchService,
-                    vehicleAvailabilityService,
-                    authorizationService,
-                    user);
-        }
-        return new JPanel();
-    }
-
     private void createComponents() {
-        JPanel mainPanel = new JPanel();
-        mainPanel.setLayout(new BorderLayout(10, 10));
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
 
-        JLabel titleLabel = new JLabel("Employee Dashboard", SwingConstants.CENTER);
-        JLabel welcomeLabel = new JLabel("Welcome, " + user.getUsername(), SwingConstants.CENTER);
+        JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
+        mainPanel.setBorder(
+                BorderFactory.createEmptyBorder(15, 15, 15, 15));
+
+       
+        JPanel headerPanel = new JPanel(new GridLayout(2, 1, 5, 5));
+
+        JLabel titleLabel = new JLabel(
+                "Employee Dashboard",
+                SwingConstants.CENTER);
+
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 22));
+
+        JLabel welcomeLabel = new JLabel(
+                "Welcome, " + user.getUsername(),
+                SwingConstants.CENTER);
+
+        welcomeLabel.setFont(new Font("Arial", Font.PLAIN, 15));
+
+        headerPanel.add(titleLabel);
+        headerPanel.add(welcomeLabel);
+
+        mainPanel.add(headerPanel, BorderLayout.NORTH);
+
+  
         JTabbedPane tabbedPane = new JTabbedPane();
 
-        JPanel dashboardPanel = new JPanel();
-        JPanel searchPanel = buildVehicleSearchTab();
-        JPanel availabilityPanel = buildVehicleSearchTab();
-        JPanel createRentalPanel = new JPanel();
-        JPanel manageRentalPanel = new JPanel();
-        JPanel returnVehiclePanel = new JPanel();
-        JPanel updateStatusPanel = buildVehicleSearchTab();
+        JPanel dashboardPanel = new JPanel(new BorderLayout(10, 10));
+        JPanel searchPanel = createSectionPanel("Search Vehicles");
+        JPanel availabilityPanel = createSectionPanel("Vehicle Availability");
+        JPanel createRentalPanel = createSectionPanel("Create Rental");
+        JPanel manageRentalPanel = createSectionPanel("Modify / Cancel Rental");
+        JPanel returnVehiclePanel = createSectionPanel("Return Vehicle");
+        JPanel updateStatusPanel = createSectionPanel("Update Vehicle Status");
 
-        dashboardPanel.add(titleLabel);
-        dashboardPanel.add(welcomeLabel);
+        JLabel dashboardMessage = new JLabel(
+                "Welcome to the Car Rental Management System",
+                SwingConstants.CENTER);
+
+        dashboardMessage.setFont(new Font("Arial", Font.BOLD, 18));
+
+        dashboardPanel.add(dashboardMessage, BorderLayout.CENTER);
+
         tabbedPane.addTab("Dashboard", dashboardPanel);
+
 
         if (authorizationService.canSearchVehicles(user)) {
             tabbedPane.addTab("Search Vehicles", searchPanel);
@@ -105,18 +107,44 @@ public class EmployeeDashboard extends JFrame {
 
         mainPanel.add(tabbedPane, BorderLayout.CENTER);
 
+    
         JButton logoutButton = new JButton("Logout");
 
         logoutButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+
                 authService.logout();
                 dispose();
                 new LoginFrame(authService, authorizationService);
             }
         });
 
-        mainPanel.add(logoutButton, BorderLayout.SOUTH);
+        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        bottomPanel.add(logoutButton);
+
+        mainPanel.add(bottomPanel, BorderLayout.SOUTH);
+
         add(mainPanel);
+    }
+
+    
+    private JPanel createSectionPanel(String title) {
+
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(
+                BorderFactory.createEmptyBorder(15, 15, 15, 15));
+
+        JLabel sectionTitle = new JLabel(title);
+        sectionTitle.setFont(new Font("Arial", Font.BOLD, 18));
+
+        JLabel message = new JLabel(
+                "This section will be implemented.",
+                SwingConstants.CENTER);
+
+        panel.add(sectionTitle, BorderLayout.NORTH);
+        panel.add(message, BorderLayout.CENTER);
+
+        return panel;
     }
 }
