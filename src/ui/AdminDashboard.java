@@ -12,7 +12,6 @@ import java.awt.event.ActionEvent;
 
 public class AdminDashboard extends JFrame{
 
-    
 
     private User user;
     private AuthService authService;
@@ -36,60 +35,73 @@ public class AdminDashboard extends JFrame{
 
 
      private void createComponents() {
+ JPanel mainPanel = new JPanel();
+    mainPanel.setLayout(new BorderLayout(10, 10));
+    mainPanel.setBorder(
+        BorderFactory.createEmptyBorder(30, 30, 30, 30)
+    );
 
-        JPanel mainPanel = new JPanel();
-        mainPanel.setLayout(new BorderLayout(10, 10));
-        mainPanel.setBorder(
-            BorderFactory.createEmptyBorder(30, 30, 30, 30)
-        );
+    JLabel titleLabel = new JLabel(
+        "Admin Dashboard",
+        SwingConstants.CENTER
+    );
 
-        JLabel titleLabel = new JLabel(
-            "Admin Dashboard",
-            SwingConstants.CENTER
-        );
+    JLabel welcomeLabel = new JLabel(
+        "Welcome, " + user.getUsername(),
+        SwingConstants.CENTER
+    );
 
-        JLabel welcomeLabel = new JLabel(
-            "Welcome, " + user.getUsername(),
-            SwingConstants.CENTER
-        );
-
-        JButton manageUsersButton= new JButton(" Manage Users");
-        JButton manageVehiclesButton = new JButton("Manage Vehicles ");
-        JButton manageTypesButton = new JButton("Manage Vehicles Type ");
-        JButton reportsButton = new JButton(" View Reports ");
+    JTabbedPane tabbedPane = new JTabbedPane();
 
 
-        manageUsersButton.setEnabled(authorizationService.canManageUsers(user));
-        manageTypesButton.setEnabled(authorizationService.canManageVehicleTypes(user));
-        manageVehiclesButton.setEnabled(authorizationService.canManageVehicles(user));
-        reportsButton.setEnabled(authorizationService.canViewReports(user));
+JPanel dashboardPanel = new JPanel(new GridLayout(2, 1, 10, 10));
+    JPanel manageUsersPanel = new JPanel();
+    JPanel manageVehiclesPanel = new JPanel();
+    JPanel manageTypesPanel = new JPanel();
+    JPanel reportsPanel = new JPanel();
 
 
-        JButton logoutButton = new JButton("Logout");
+ dashboardPanel.add(titleLabel);
+    dashboardPanel.add(welcomeLabel);
 
-        JPanel centerPanel = new JPanel(new GridLayout(6, 1, 10, 10));
-       
-        centerPanel.add( titleLabel );
-        centerPanel.add( welcomeLabel );
-        centerPanel.add( manageUsersButton );
-        centerPanel.add( manageVehiclesButton );
-        centerPanel.add( manageTypesButton );
-        centerPanel.add(reportsButton);
-         mainPanel.add(centerPanel, BorderLayout.CENTER);
-         mainPanel.add(logoutButton, BorderLayout.SOUTH);
 
-        logoutButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+ tabbedPane.addTab("Dashboard", dashboardPanel);
 
-                authService.logout();
 
-                dispose();
+if (authorizationService.canManageUsers(user)) {
+        tabbedPane.addTab("Manage Users", manageUsersPanel);
+    }
 
-                new LoginFrame(authService, authorizationService);
-            }
-        });
+    if (authorizationService.canManageVehicles(user)) {
+        tabbedPane.addTab("Manage Vehicles", manageVehiclesPanel);
+    }
 
-        add(mainPanel);
+    if (authorizationService.canManageVehicleTypes(user)) {
+        tabbedPane.addTab("Manage Vehicle Types", manageTypesPanel);
+    }
+
+    if (authorizationService.canViewReports(user)) {
+        tabbedPane.addTab("View Reports", reportsPanel);
+    }
+
+    mainPanel.add(tabbedPane, BorderLayout.CENTER);
+
+    JButton logoutButton = new JButton("Logout");
+
+    logoutButton.addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            authService.logout();
+            dispose();
+            new LoginFrame(authService, authorizationService);
+        }
+    });
+
+    mainPanel.add(logoutButton, BorderLayout.SOUTH);
+
+    add(mainPanel);
+
+
+
     }
 }
