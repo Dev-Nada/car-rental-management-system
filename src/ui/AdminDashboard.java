@@ -10,6 +10,9 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
+import repository.VehicleRepository;
+import service.VehicleService;
+
 public class AdminDashboard extends JFrame {
 
     private User user;
@@ -50,8 +53,10 @@ public class AdminDashboard extends JFrame {
 
         JPanel dashboardPanel = new JPanel(new GridLayout(2, 1, 10, 10));
         JPanel manageUsersPanel = new JPanel();
-        JPanel manageVehiclesPanel = new JPanel();
-        JPanel manageTypesPanel = new JPanel();
+    ////////////////////////////// Manage Vehicles and Manage Vehicle Types panels
+        VehicleRepository vehicleRepository = new VehicleRepository();
+        VehicleService vehicleService = new VehicleService(vehicleRepository);
+        
         JPanel reportsPanel = new JPanel();
 
         dashboardPanel.add(titleLabel);
@@ -64,17 +69,35 @@ public class AdminDashboard extends JFrame {
         }
 
         if (authorizationService.canManageVehicles(user)) {
-            tabbedPane.addTab("Manage Vehicles", manageVehiclesPanel);
-        }
-
-        if (authorizationService.canManageVehicleTypes(user)) {
-            tabbedPane.addTab("Manage Vehicle Types", manageTypesPanel);
-        }
+    
+        tabbedPane.addTab("Manage Vehicles",
+            new VehicleAdministrationPanel(vehicleService));
+    }
+    
+    if (authorizationService.canManageVehicleTypes(user)) {
+    
+        tabbedPane.addTab("Manage Vehicle Types",
+            new VehicleTypesPanel(vehicleService));
+}
 
         if (authorizationService.canViewReports(user)) {
             tabbedPane.addTab("View Reports", reportsPanel);
         }
 
+        tabbedPane.addChangeListener(e -> {
+        
+            Component selected = tabbedPane.getSelectedComponent();
+        
+            if (selected instanceof VehicleAdministrationPanel) {
+        
+                ((VehicleAdministrationPanel) selected).refreshData();
+        
+            } else if (selected instanceof VehicleTypesPanel) {
+        
+                ((VehicleTypesPanel) selected).refreshData();
+            }
+        });
+        
         mainPanel.add(tabbedPane, BorderLayout.CENTER);
 
         JButton logoutButton = new JButton("Logout");
