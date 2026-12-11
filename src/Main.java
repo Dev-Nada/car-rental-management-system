@@ -1,61 +1,28 @@
 
-//import repository.*;
+import repository.UserRepository;
+import javax.swing.SwingUtilities;
 
+import service.UserService;
+import service.AuthService;
+import service.AuthorizationService;
+import ui.LoginFrame;
 
-//import java.util.*;
-
-//import model.User;
-//import model.Employee;
-//import java.time.LocalDate;
 public class Main {
-    public static void main( String[] args){
-         System.out.println("Hello World");
-        //  User user=new User();
-        // user.setUsername("Nada");
-        // user.setPassword("12356");
-        //  user.setUserid(1);
-        //  user.setRole("customer");
-        // System.out.println(user.getUsername());
-        //  System.out.println(user.getPassword());
-        //  System.out.println(user.getRole());
 
+    public static void main(String[] args) {
 
+        SwingUtilities.invokeLater(() -> {
 
-// System.out.println("---CAR RENTAL SYSTEM---");
+            UserRepository userRepository = new UserRepository();
 
+            UserService userService = new UserService(userRepository);
 
+            AuthService authService = new AuthService(userService);
 
-// FileManager.createFile("users.txt");
-// FileManager.createFile("cars.txt");
-// FileManager.createFile("rentals.txt");
+            AuthorizationService authorizationService =
+                    new AuthorizationService();
 
-// Scanner input= new Scanner(System.in);
-
-
-// while (true){
-
-// System.out.println("1- Login " + "\n" + "2- Exit" + "\n" );
-// System.out.print("choose an option: ");
-// int choice = input.nextInt();
-
-// if (choice == 1){
-//     System.out.println(" Login selected! \n");
-//     break;
-// }
-
-// else if( choice == 2){
-//     System.out.println("Good bye!");
-//     break;
-
-// }else {
-//     System.out.print(" INVALID CHOICE! \n");
-
-// }
-
-// }
-
-// input.close();
-
+            new LoginFrame(authService, authorizationService);
+        });
     }
-    
 }
