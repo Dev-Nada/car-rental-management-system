@@ -92,18 +92,21 @@ passwordField = new JPasswordField();
 passwordPanel.add( passwordLabel);
 passwordPanel.add(passwordField);
 
-  
+
 loginButton = new JButton("login");
+
 messageLabel = new JLabel(" ", SwingConstants.CENTER);
-  
+
+
 loginButton.addActionListener(new ActionListener() {
    @Override
 public void actionPerformed(ActionEvent e) {
     handleLogin();
 }
-});
 
-  
+} );
+
+
 mainpanel.add( titLabel);
 mainpanel.add( usernamePanel);
 mainpanel.add(passwordPanel );
@@ -112,7 +115,13 @@ mainpanel.add( messageLabel);
 
 add(mainpanel);
 
+
+
  }
+
+
+
+
 
 }
 
