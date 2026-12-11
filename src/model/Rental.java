@@ -11,17 +11,18 @@ public class Rental {
     private LocalDate actualReturnDate;
     private double dailyPrice;
     private double totalCost;
+    private RentalStatus status = RentalStatus.Active;
 
     public Rental() {
     }
 
     public Rental(String rentalId,
-                  Customer customer,
-                  Vehicle vehicle,
-                  LocalDate startDate,
-                  LocalDate expectedReturnDate,
-                  double dailyPrice,
-                  double totalCost) {
+            Customer customer,
+            Vehicle vehicle,
+            LocalDate startDate,
+            LocalDate expectedReturnDate,
+            double dailyPrice,
+            double totalCost) {
         this.rentalId = rentalId;
         this.customer = customer;
         this.vehicle = vehicle;
@@ -93,5 +94,13 @@ public class Rental {
 
     public void setTotalCost(double totalCost) {
         this.totalCost = totalCost;
+    }
+
+    public RentalStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(RentalStatus status) {
+        this.status = status;
     }
 }

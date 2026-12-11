@@ -84,59 +84,54 @@ public class VehicleRepository {
     }
 
     private void loadData() {
-
         if (FileManager.fileExists(typesFile)) {
-
             for (String line : FileManager.readAllLines(typesFile)) {
-
-                if (line.trim().isEmpty())
+                if (line == null || line.trim().isEmpty()) {
                     continue;
-
+                }
                 String[] p = line.split("\\|");
-
-                types.add(new VehicleType(p[0], p[1]));
+                if (p.length >= 2) {
+                    types.add(new VehicleType(p[0].trim(), p[1].trim()));
+                }
             }
         }
 
         if (FileManager.fileExists(vehiclesFile)) {
-
             for (String line : FileManager.readAllLines(vehiclesFile)) {
-
-                if (line.trim().isEmpty())
+                if (line == null || line.trim().isEmpty()) {
                     continue;
-
+                }
                 String[] p = line.split("\\|");
-
-                Vehicle v = new Vehicle(
-                    p[0],
-                    p[1],
-                    p[2],
-                    Integer.parseInt(p[3]),
-                    Double.parseDouble(p[4]),
-                    findTypeById(p[5]),
-                    VehicleStatus.valueOf(p[6])
-                );
-
-                vehicles.add(v);
+                if (p.length >= 7) {
+                    Vehicle v = new Vehicle(
+                            p[0].trim(),
+                            p[1].trim(),
+                            p[2].trim(),
+                            Integer.parseInt(p[3].trim()),
+                            Double.parseDouble(p[4].trim()),
+                            findTypeById(p[5].trim()),
+                            VehicleStatus.valueOf(p[6].trim()));
+                    vehicles.add(v);
+                }
             }
         }
     }
 
     private void saveVehicles() {
-
-        String data = "";
-
+        StringBuilder sb = new StringBuilder();
         for (Vehicle v : vehicles) {
-            data += v.getId() + "|" +
-                    v.getBrand() + "|" +
-                    v.getModel() + "|" +
-                    v.getYear() + "|" +
-                    v.getDailyPrice() + "|" +
-                    v.getVehicleType().getTypeId() + "|" +
-                    v.getVehicleStatus() + "\n";
+            String typeId = (v.getVehicleType() != null) ? v.getVehicleType().getTypeId() : "";
+            String status = (v.getVehicleStatus() != null) ? v.getVehicleStatus().name()
+                    : VehicleStatus.Available.name();
+            sb.append(v.getId()).append("|")
+                    .append(v.getBrand()).append("|")
+                    .append(v.getModel()).append("|")
+                    .append(v.getYear()).append("|")
+                    .append(v.getDailyPrice()).append("|")
+                    .append(typeId).append("|")
+                    .append(status).append("\n");
         }
-
-        FileManager.writeFile(vehiclesFile, data);
+        FileManager.writeFile(vehiclesFile, sb.toString());
     }
 
     private void saveTypes() {

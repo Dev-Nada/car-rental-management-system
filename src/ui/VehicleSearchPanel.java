@@ -8,6 +8,7 @@ import repository.VehicleRepository;
 import service.AuthorizationService;
 import service.VehicleAvailabilityService;
 import service.VehicleSearchService;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -18,7 +19,6 @@ public class VehicleSearchPanel extends JPanel {
     private final VehicleRepository vehicleRepository;
     private final VehicleSearchService searchService;
     private final VehicleAvailabilityService availabilityService;
-    private final AuthorizationService authorizationService;
     private final User currentUser;
 
     private final JTextField brandField = new JTextField(12);
@@ -43,7 +43,6 @@ public class VehicleSearchPanel extends JPanel {
         this.vehicleRepository = vehicleRepository;
         this.searchService = searchService;
         this.availabilityService = availabilityService;
-        this.authorizationService = authorizationService;
         this.currentUser = currentUser;
 
         setLayout(new BorderLayout(10, 10));
@@ -102,11 +101,17 @@ public class VehicleSearchPanel extends JPanel {
         populateTable(searchService.getAllVehicles());
     }
 
+    public void refreshData() {
+        resetFilters();
+    }
+
     private void loadTypesIntoCombo() {
         typeCombo.removeAllItems();
         typeCombo.addItem("All Types");
-        for (VehicleType t : vehicleRepository.getAllTypes()) {
-            typeCombo.addItem(t);
+        if (vehicleRepository != null) {
+            for (VehicleType t : vehicleRepository.getAllTypes()) {
+                typeCombo.addItem(t);
+            }
         }
     }
 
@@ -146,10 +151,10 @@ public class VehicleSearchPanel extends JPanel {
 
     private void resetFilters() {
         brandField.setText("");
-        typeCombo.setSelectedIndex(0);
         maxPriceField.setText("");
         statusMessageLabel.setText(" ");
         loadTypesIntoCombo();
+        typeCombo.setSelectedIndex(0);
         populateTable(searchService.getAllVehicles());
     }
 
@@ -160,6 +165,15 @@ public class VehicleSearchPanel extends JPanel {
                     "Please select a vehicle from the table first.",
                     "No Selection",
                     JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        Object currentStatusObj = tableModel.getValueAt(selectedRow, 6);
+        if (currentStatusObj == VehicleStatus.Rented) {
+            JOptionPane.showMessageDialog(this,
+                    "Cannot manually change status of a rented vehicle. Return process handles it.",
+                    "Update Rejected",
+                    JOptionPane.WARNING_MESSAGE);
             return;
         }
 

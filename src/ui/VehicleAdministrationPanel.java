@@ -65,7 +65,7 @@ public class VehicleAdministrationPanel extends JPanel {
         topPanel.add(buttonsPanel, BorderLayout.CENTER);
         topPanel.add(searchPanel, BorderLayout.SOUTH);
 
-        String[] columns = {"ID", "Brand", "Model", "Year", "Daily Price", "Type", "Status"};
+        String[] columns = { "ID", "Brand", "Model", "Year", "Daily Price", "Type", "Status" };
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -146,7 +146,8 @@ public class VehicleAdministrationPanel extends JPanel {
 
     private void selectVehicle() {
         int row = vehiclesTable.getSelectedRow();
-        if (row == -1) return;
+        if (row == -1)
+            return;
         idField.setText(tableModel.getValueAt(row, 0).toString());
         idField.setEditable(false);
         brandField.setText(tableModel.getValueAt(row, 1).toString());
@@ -164,14 +165,15 @@ public class VehicleAdministrationPanel extends JPanel {
         modelField.setText("");
         yearField.setText("");
         priceField.setText("");
-        if (typeCombo.getItemCount() > 0) typeCombo.setSelectedIndex(0);
+        if (typeCombo.getItemCount() > 0)
+            typeCombo.setSelectedIndex(0);
     }
 
     private void populateTable(List<Vehicle> vehicles) {
         tableModel.setRowCount(0);
         for (Vehicle v : vehicles) {
-            tableModel.addRow(new Object[]{v.getId(), v.getBrand(), v.getModel(),
-                    v.getYear(), v.getDailyPrice(), v.getVehicleType(), v.getVehicleStatus()});
+            tableModel.addRow(new Object[] { v.getId(), v.getBrand(), v.getModel(),
+                    v.getYear(), v.getDailyPrice(), v.getVehicleType(), v.getVehicleStatus() });
         }
     }
 

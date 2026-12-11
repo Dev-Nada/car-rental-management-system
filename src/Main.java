@@ -1,32 +1,34 @@
-
 import repository.UserRepository;
-import javax.swing.SwingUtilities;
-
-import service.UserService;
+import repository.VehicleRepository;
 import service.AuthService;
 import service.AuthorizationService;
+import service.UserService;
+import service.VehicleAvailabilityService;
+import service.VehicleSearchService;
 import ui.LoginFrame;
 
+import javax.swing.SwingUtilities;
+
 public class Main {
-
     public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            UserRepository userRepository = new UserRepository();
+            UserService userService = new UserService(userRepository);
 
-SwingUtilities.invokeLater(new Runnable() {
-    @Override
-    public void run() {
+            AuthService authService = new AuthService(userService);
+            AuthorizationService authorizationService = new AuthorizationService();
 
-        UserRepository userRepository = new UserRepository();
+            VehicleRepository vehicleRepository = new VehicleRepository();
+            VehicleSearchService vehicleSearchService = new VehicleSearchService(vehicleRepository);
+            VehicleAvailabilityService vehicleAvailabilityService = new VehicleAvailabilityService(vehicleRepository,
+                    authorizationService);
 
-        UserService userService = new UserService(userRepository);
-
-        AuthService authService = new AuthService(userService);
-
-        AuthorizationService authorizationService =
-                new AuthorizationService();
-
-        new LoginFrame(authService, authorizationService);
-    }
-});
-       
+            new LoginFrame(
+                    authService,
+                    authorizationService,
+                    vehicleRepository,
+                    vehicleSearchService,
+                    vehicleAvailabilityService);
+        });
     }
 }

@@ -10,8 +10,7 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
-public class AdminDashboard extends JFrame{
-
+public class AdminDashboard extends JFrame {
 
     private User user;
     private AuthService authService;
@@ -33,75 +32,65 @@ public class AdminDashboard extends JFrame{
         setVisible(true);
     }
 
+    private void createComponents() {
+        JPanel mainPanel = new JPanel();
+        mainPanel.setLayout(new BorderLayout(10, 10));
+        mainPanel.setBorder(
+                BorderFactory.createEmptyBorder(30, 30, 30, 30));
 
-     private void createComponents() {
- JPanel mainPanel = new JPanel();
-    mainPanel.setLayout(new BorderLayout(10, 10));
-    mainPanel.setBorder(
-        BorderFactory.createEmptyBorder(30, 30, 30, 30)
-    );
+        JLabel titleLabel = new JLabel(
+                "Admin Dashboard",
+                SwingConstants.CENTER);
 
-    JLabel titleLabel = new JLabel(
-        "Admin Dashboard",
-        SwingConstants.CENTER
-    );
+        JLabel welcomeLabel = new JLabel(
+                "Welcome, " + user.getUsername(),
+                SwingConstants.CENTER);
 
-    JLabel welcomeLabel = new JLabel(
-        "Welcome, " + user.getUsername(),
-        SwingConstants.CENTER
-    );
+        JTabbedPane tabbedPane = new JTabbedPane();
 
-    JTabbedPane tabbedPane = new JTabbedPane();
+        JPanel dashboardPanel = new JPanel(new GridLayout(2, 1, 10, 10));
+        JPanel manageUsersPanel = new JPanel();
+        JPanel manageVehiclesPanel = new JPanel();
+        JPanel manageTypesPanel = new JPanel();
+        JPanel reportsPanel = new JPanel();
 
+        dashboardPanel.add(titleLabel);
+        dashboardPanel.add(welcomeLabel);
 
-JPanel dashboardPanel = new JPanel(new GridLayout(2, 1, 10, 10));
-    JPanel manageUsersPanel = new JPanel();
-    JPanel manageVehiclesPanel = new JPanel();
-    JPanel manageTypesPanel = new JPanel();
-    JPanel reportsPanel = new JPanel();
+        tabbedPane.addTab("Dashboard", dashboardPanel);
 
-
- dashboardPanel.add(titleLabel);
-    dashboardPanel.add(welcomeLabel);
-
-
- tabbedPane.addTab("Dashboard", dashboardPanel);
-
-
-if (authorizationService.canManageUsers(user)) {
-        tabbedPane.addTab("Manage Users", manageUsersPanel);
-    }
-
-    if (authorizationService.canManageVehicles(user)) {
-        tabbedPane.addTab("Manage Vehicles", manageVehiclesPanel);
-    }
-
-    if (authorizationService.canManageVehicleTypes(user)) {
-        tabbedPane.addTab("Manage Vehicle Types", manageTypesPanel);
-    }
-
-    if (authorizationService.canViewReports(user)) {
-        tabbedPane.addTab("View Reports", reportsPanel);
-    }
-
-    mainPanel.add(tabbedPane, BorderLayout.CENTER);
-
-    JButton logoutButton = new JButton("Logout");
-
-    logoutButton.addActionListener(new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            authService.logout();
-            dispose();
-            new LoginFrame(authService, authorizationService);
+        if (authorizationService.canManageUsers(user)) {
+            tabbedPane.addTab("Manage Users", manageUsersPanel);
         }
-    });
 
-    mainPanel.add(logoutButton, BorderLayout.SOUTH);
+        if (authorizationService.canManageVehicles(user)) {
+            tabbedPane.addTab("Manage Vehicles", manageVehiclesPanel);
+        }
 
-    add(mainPanel);
+        if (authorizationService.canManageVehicleTypes(user)) {
+            tabbedPane.addTab("Manage Vehicle Types", manageTypesPanel);
+        }
 
+        if (authorizationService.canViewReports(user)) {
+            tabbedPane.addTab("View Reports", reportsPanel);
+        }
 
+        mainPanel.add(tabbedPane, BorderLayout.CENTER);
+
+        JButton logoutButton = new JButton("Logout");
+
+        logoutButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                authService.logout();
+                dispose();
+                new LoginFrame(authService, authorizationService);
+            }
+        });
+
+        mainPanel.add(logoutButton, BorderLayout.SOUTH);
+
+        add(mainPanel);
 
     }
 }

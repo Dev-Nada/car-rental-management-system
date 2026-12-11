@@ -41,7 +41,7 @@ public class VehicleTypesPanel extends JPanel {
         topPanel.add(formPanel, BorderLayout.CENTER);
         topPanel.add(buttonsPanel, BorderLayout.SOUTH);
 
-        String[] columns = {"Type ID", "Type Name"};
+        String[] columns = { "Type ID", "Type Name" };
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -60,7 +60,8 @@ public class VehicleTypesPanel extends JPanel {
         clearButton.addActionListener(e -> clearFields());
         refreshButton.addActionListener(e -> refreshData());
         typesTable.getSelectionModel().addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) selectType();
+            if (!e.getValueIsAdjusting())
+                selectType();
         });
 
         refreshData();
@@ -106,7 +107,8 @@ public class VehicleTypesPanel extends JPanel {
 
     private void selectType() {
         int row = typesTable.getSelectedRow();
-        if (row == -1) return;
+        if (row == -1)
+            return;
         idField.setText(tableModel.getValueAt(row, 0).toString());
         idField.setEditable(false);
         nameField.setText(tableModel.getValueAt(row, 1).toString());
@@ -123,7 +125,8 @@ public class VehicleTypesPanel extends JPanel {
         clearFields();
         tableModel.setRowCount(0);
         for (VehicleType t : vehicleService.getAllTypes()) {
-            tableModel.addRow(new Object[]{t.getTypeId(), t.getTypeName()});
+            tableModel.addRow(new Object[] { t.getTypeId(), t.getTypeName() });
         }
+        ;
     }
 }

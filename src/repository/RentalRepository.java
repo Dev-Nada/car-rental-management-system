@@ -74,8 +74,7 @@ public class RentalRepository {
             updatedRental.setStatus(
                     updatedRental.getActualReturnDate() != null
                             ? RentalStatus.Completed
-                            : RentalStatus.Active
-            );
+                            : RentalStatus.Active);
         }
 
         for (int i = 0; i < rentals.size(); i++) {
@@ -187,8 +186,7 @@ public class RentalRepository {
                     startDate,
                     expectedReturnDate,
                     dailyPrice,
-                    totalCost
-            );
+                    totalCost);
             rental.setActualReturnDate(actualReturnDate);
             rental.setStatus(status);
             return rental;
