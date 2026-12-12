@@ -1,9 +1,13 @@
-
 package ui;
 
 import model.User;
+import repository.VehicleRepository;
 import service.AuthService;
 import service.AuthorizationService;
+import service.VehicleAvailabilityService;
+import service.VehicleSearchService;
+import service.VehicleService;
+import service.ReportService;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,23 +19,47 @@ public class AdminDashboard extends JFrame {
     private final User user;
     private final AuthService authService;
     private final AuthorizationService authorizationService;
+    private final VehicleRepository vehicleRepository;
+    private final VehicleSearchService vehicleSearchService;
+    private final VehicleAvailabilityService vehicleAvailabilityService;
+    private final VehicleService vehicleService;
+    private ReportService reportService;
+public AdminDashboard(User user, AuthService authService,
+        AuthorizationService authorizationService) {
 
-    public AdminDashboard(User user, AuthService authService,
-            AuthorizationService authorizationService) {
+    this(user, authService, authorizationService,
+            null, null, null, null, null);
+}
 
-        this.user = user;
-        this.authService = authService;
-        this.authorizationService = authorizationService;
+public AdminDashboard(
+        User user,
+        AuthService authService,
+        AuthorizationService authorizationService,
+        VehicleRepository vehicleRepository,
+        VehicleSearchService vehicleSearchService,
+        VehicleAvailabilityService vehicleAvailabilityService,
+        VehicleService vehicleService,
+        ReportService reportService) {
 
-        setTitle("Car Rental System - Admin Dashboard");
-        setSize(900, 550);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+    this.user = user;
+    this.vehicleService = vehicleService;
+    this.authService = authService;
+    this.authorizationService = authorizationService;
+    this.vehicleRepository = vehicleRepository;
+    this.vehicleSearchService = vehicleSearchService;
+    this.vehicleAvailabilityService = vehicleAvailabilityService;
+    this.reportService = reportService;
 
-        createComponents();
+    setTitle("Car Rental System - Admin Dashboard");
+    setSize(900, 550);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setLocationRelativeTo(null);
 
-        setVisible(true);
-    }
+    createComponents();
+
+    setVisible(true);
+}
+
 
     private void createComponents() {
 
@@ -58,16 +86,13 @@ public class AdminDashboard extends JFrame {
 
         mainPanel.add(headerPanel, BorderLayout.NORTH);
 
-       
         JTabbedPane tabbedPane = new JTabbedPane();
 
         JPanel dashboardPanel = new JPanel(new BorderLayout(10, 10));
-        JPanel manageUsersPanel = createSectionPanel("Manage Users");
-        JPanel manageVehiclesPanel = createSectionPanel("Manage Vehicles");
-        JPanel manageTypesPanel = createSectionPanel("Manage Vehicle Types");
-        JPanel reportsPanel = createSectionPanel("View Reports");
-
-
+        JPanel manageUsersPanel = new ManageUsersPanel(authService);
+        JPanel manageVehiclesPanel = new VehicleAdministrationPanel(vehicleService);
+        JPanel manageTypesPanel = new VehicleTypesPanel(vehicleService);
+        JPanel reportsPanel = new ReportsPanel(reportService);
         JLabel dashboardMessage = new JLabel(
                 "Welcome to the Car Rental Management System",
                 SwingConstants.CENTER);
@@ -78,7 +103,6 @@ public class AdminDashboard extends JFrame {
 
         tabbedPane.addTab("Dashboard", dashboardPanel);
 
-     
         if (authorizationService.canManageUsers(user)) {
             tabbedPane.addTab("Manage Users", manageUsersPanel);
         }
@@ -97,7 +121,6 @@ public class AdminDashboard extends JFrame {
 
         mainPanel.add(tabbedPane, BorderLayout.CENTER);
 
-      
         JButton logoutButton = new JButton("Logout");
 
         logoutButton.addActionListener(new ActionListener() {
@@ -106,7 +129,14 @@ public class AdminDashboard extends JFrame {
 
                 authService.logout();
                 dispose();
-                new LoginFrame(authService, authorizationService);
+             new LoginFrame(
+        authService,
+        authorizationService,
+        vehicleRepository,
+        vehicleSearchService,
+        vehicleAvailabilityService,
+        vehicleService,
+        reportService);
             }
         });
 
@@ -118,23 +148,5 @@ public class AdminDashboard extends JFrame {
         add(mainPanel);
     }
 
-    
-    private JPanel createSectionPanel(String title) {
 
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBorder(
-                BorderFactory.createEmptyBorder(15, 15, 15, 15));
-
-        JLabel sectionTitle = new JLabel(title);
-        sectionTitle.setFont(new Font("Arial", Font.BOLD, 18));
-
-        JLabel message = new JLabel(
-                "This section will be implemented.",
-                SwingConstants.CENTER);
-
-        panel.add(sectionTitle, BorderLayout.NORTH);
-        panel.add(message, BorderLayout.CENTER);
-
-        return panel;
-    }
 }
