@@ -2,7 +2,6 @@ package model;
 
 import java.time.LocalDate;
 
-/** Read-only row data prepared for the rental reports table. */
 public class RentalReport {
     private final String rentalId;
     private final String customerName;
