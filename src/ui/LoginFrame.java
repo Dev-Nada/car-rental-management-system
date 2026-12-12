@@ -1,3 +1,4 @@
+
 package ui;
 
 import model.User;
@@ -6,7 +7,9 @@ import service.AuthService;
 import service.AuthorizationService;
 import service.VehicleAvailabilityService;
 import service.VehicleSearchService;
-
+import service.VehicleService;
+import service.ReportService;
+import service.RentalService;
 import java.awt.*;
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -19,38 +22,70 @@ public class LoginFrame extends JFrame {
     private final VehicleRepository vehicleRepository;
     private final VehicleSearchService vehicleSearchService;
     private final VehicleAvailabilityService vehicleAvailabilityService;
+    private final VehicleService vehicleService;
+    private final ReportService reportService;
+    private final RentalService rentalService;
 
     private JTextField usernameField;
     private JPasswordField passwordField;
     private JButton loginButton;
     private JLabel messageLabel;
 
-    public LoginFrame(AuthService authService, AuthorizationService authorizationService) {
-        this(authService, authorizationService, null, null, null);
-    }
 
-    public LoginFrame(AuthService authService,
-            AuthorizationService authorizationService,
-            VehicleRepository vehicleRepository,
-            VehicleSearchService vehicleSearchService,
-            VehicleAvailabilityService vehicleAvailabilityService) {
-        this.authService = authService;
-        this.authorizationService = authorizationService;
-        this.vehicleRepository = vehicleRepository;
-        this.vehicleSearchService = vehicleSearchService;
-        this.vehicleAvailabilityService = vehicleAvailabilityService;
+public LoginFrame(AuthService authService,
+        AuthorizationService authorizationService,
+        VehicleRepository vehicleRepository,
+        VehicleSearchService vehicleSearchService,
+        VehicleAvailabilityService vehicleAvailabilityService,
+        VehicleService vehicleService) {
 
-        setTitle("Car Rental System - Login");
-        setSize(450, 400);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+    this(authService, authorizationService, vehicleRepository,
+            vehicleSearchService, vehicleAvailabilityService,
+            vehicleService, null, null);
+}
 
-        createComponents();
-        setVisible(true);
-    }
+public LoginFrame(AuthService authService,
+        AuthorizationService authorizationService,
+        VehicleRepository vehicleRepository,
+        VehicleSearchService vehicleSearchService,
+        VehicleAvailabilityService vehicleAvailabilityService,
+        VehicleService vehicleService,
+        ReportService reportService) {
+
+    this(authService, authorizationService, vehicleRepository,
+            vehicleSearchService, vehicleAvailabilityService,
+            vehicleService, reportService, null);
+}
+
+public LoginFrame(AuthService authService,
+        AuthorizationService authorizationService,
+        VehicleRepository vehicleRepository,
+        VehicleSearchService vehicleSearchService,
+        VehicleAvailabilityService vehicleAvailabilityService,
+        VehicleService vehicleService,
+        ReportService reportService,
+        RentalService rentalService) {
+
+    this.authService = authService;
+    this.rentalService = rentalService;
+    this.authorizationService = authorizationService;
+    this.vehicleRepository = vehicleRepository;
+    this.vehicleSearchService = vehicleSearchService;
+    this.vehicleAvailabilityService = vehicleAvailabilityService;
+    this.vehicleService = vehicleService;
+    this.reportService = reportService;
+
+    setTitle("Car Rental System - Login");
+    setSize(450, 400);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setLocationRelativeTo(null);
+
+    createComponents();
+    setVisible(true);
+}
 
     private void handleLogin() {
-        String username = usernameField.getText();
+        String username = usernameField.getText().trim();
         String password = new String(passwordField.getPassword());
 
         User user = authService.login(username, password);
@@ -59,26 +94,63 @@ public class LoginFrame extends JFrame {
             messageLabel.setText("Login successful!");
 
             if (authorizationService.isAdmin(user)) {
-                new AdminDashboard(user, authService, authorizationService);
+                new AdminDashboard(
+                        user,
+                        authService,
+                        authorizationService,
+                        vehicleRepository,
+                        vehicleSearchService,
+                        vehicleAvailabilityService,
+                        vehicleService,
+                        reportService
+                );
+                dispose();
+
             } else if (authorizationService.isEmployee(user)) {
-                new EmployeeDashboard(
-                        user,
-                        authService,
-                        authorizationService,
-                        vehicleRepository,
-                        vehicleSearchService,
-                        vehicleAvailabilityService);
+               new EmployeeDashboard(
+    user,
+    authService,
+    authorizationService,
+    vehicleRepository,
+    vehicleSearchService,
+    vehicleAvailabilityService,
+    rentalService
+);
+                dispose();
+
             } else if (authorizationService.isCustomer(user)) {
-                new CustomerDashboard(
-                        user,
-                        authService,
-                        authorizationService,
-                        vehicleRepository,
-                        vehicleSearchService,
-                        vehicleAvailabilityService);
+
+    System.out.println("Customer branch reached!");
+
+    try {
+        CustomerDashboard dashboard = new CustomerDashboard(
+                user,
+                authService,
+                authorizationService,
+                vehicleRepository,
+                vehicleSearchService,
+                vehicleAvailabilityService
+        );
+
+        System.out.println("Customer Dashboard created!");
+
+        dashboard.setVisible(true);
+        dispose();
+
+    } catch (Exception ex) {
+        ex.printStackTrace();
+
+        JOptionPane.showMessageDialog(
+                this,
+                ex.toString(),
+                "Customer Dashboard Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+}else {
+                messageLabel.setText("No dashboard assigned for this user role.");
             }
 
-            dispose();
         } else {
             messageLabel.setText("Invalid username or password!");
         }
@@ -90,6 +162,7 @@ public class LoginFrame extends JFrame {
         mainpanel.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
 
         JLabel titLabel = new JLabel("Car Rental System", SwingConstants.CENTER);
+
         JPanel usernamePanel = new JPanel(new GridLayout(1, 2, 10, 0));
         JLabel usernameLabel = new JLabel("username: ");
         usernameField = new JTextField();
