@@ -1,34 +1,72 @@
+
 import repository.UserRepository;
 import repository.VehicleRepository;
-import service.AuthService;
-import service.AuthorizationService;
-import service.UserService;
-import service.VehicleAvailabilityService;
-import service.VehicleSearchService;
-import ui.LoginFrame;
+import repository.RentalRepository;
 
 import javax.swing.SwingUtilities;
+import service.RentalService;
+import service.UserService;
+import service.VehicleService;
+import service.VehicleSearchService;
+import service.VehicleAvailabilityService;
+import service.AuthService;
+import service.AuthorizationService;
+import service.ReportService;
+
+import ui.LoginFrame;
 
 public class Main {
+
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            UserRepository userRepository = new UserRepository();
-            UserService userService = new UserService(userRepository);
 
-            AuthService authService = new AuthService(userService);
-            AuthorizationService authorizationService = new AuthorizationService();
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
 
-            VehicleRepository vehicleRepository = new VehicleRepository();
-            VehicleSearchService vehicleSearchService = new VehicleSearchService(vehicleRepository);
-            VehicleAvailabilityService vehicleAvailabilityService = new VehicleAvailabilityService(vehicleRepository,
-                    authorizationService);
+                // Create Repositories
+                UserRepository userRepository = new UserRepository();
+                VehicleRepository vehicleRepository = new VehicleRepository();
+
+                RentalRepository rentalRepository =
+                        new RentalRepository(vehicleRepository, userRepository);
+
+                // Create Services
+                UserService userService = new UserService(userRepository);
+
+                AuthService authService = new AuthService(userService);
+
+                AuthorizationService authorizationService =
+                        new AuthorizationService();
+
+                VehicleService vehicleService =
+                        new VehicleService(vehicleRepository);
+
+                VehicleSearchService vehicleSearchService =
+                        new VehicleSearchService(vehicleRepository);
+
+                VehicleAvailabilityService vehicleAvailabilityService =
+                        new VehicleAvailabilityService(
+                                vehicleRepository,
+                                authorizationService
+                        );
+
+                ReportService reportService =
+                        new ReportService(rentalRepository, vehicleRepository);
+                        
+                        RentalService rentalService = 
+                         new RentalService(rentalRepository, authorizationService);
 
             new LoginFrame(
-                    authService,
-                    authorizationService,
-                    vehicleRepository,
-                    vehicleSearchService,
-                    vehicleAvailabilityService);
+        authService,
+        authorizationService,
+        vehicleRepository,
+        vehicleSearchService,
+        vehicleAvailabilityService,
+        vehicleService,
+        reportService,
+        rentalService
+);
+    }
         });
     }
 }
