@@ -1,0 +1,2 @@
+T1|Sedan
+T2|SUV

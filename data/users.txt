@@ -1,1 +1,5 @@
-101,emp1,1234,Employee,5000.0,2026-12-11,1998-01-01
+1,admin,admin123,Admin
+2,employee,emp123,Employee,5000,2025-01-01,2000-01-01
+101,customer1,pass1,Customer,01000000001,Cairo,DL101,0
+102,customer2,pass2,Customer,01000000002,Giza,DL102,0
+103,customer3,pass3,Customer,01000000003,Alexandria,DL103,0

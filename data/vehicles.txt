@@ -1,0 +1,10 @@
+V01|Toyota|Corolla|2022|1000|T1|Available
+V02|Hyundai|Elantra|2023|1100|T1|Rented
+V03|Kia|Sportage|2022|1500|T2|Maintenance
+V04|Nissan|Sunny|2021|800|T1|Available
+V05|Honda|Civic|2022|1200|T1|Available
+V06|BMW|X3|2023|2500|T2|Rented
+V07|Mercedes|C180|2022|2300|T1|Available
+V08|Jeep|Compass|2021|1800|T2|Maintenance
+V09|Skoda|Octavia|2023|1300|T1|Available
+V10|Peugeot|3008|2022|1700|T2|Available
