@@ -7,6 +7,7 @@ import model.User;
 import model.Vehicle;
 import model.VehicleStatus;
 import repository.RentalRepository;
+import repository.VehicleRepository;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -16,17 +17,30 @@ import java.util.List;
 public class RentalService {
     private final RentalRepository rentalRepository;
     private final AuthorizationService authorizationService;
+    private final VehicleRepository vehicleRepository;
 
     public RentalService(RentalRepository rentalRepository) {
-        this.rentalRepository = rentalRepository;
-        this.authorizationService = new AuthorizationService();
+        this(rentalRepository, new AuthorizationService(), null);
     }
 
     public RentalService(RentalRepository rentalRepository, AuthorizationService authorizationService) {
+        this(rentalRepository, authorizationService, null);
+    }
+
+    public RentalService(RentalRepository rentalRepository,
+                         AuthorizationService authorizationService,
+                         VehicleRepository vehicleRepository) {
         this.rentalRepository = rentalRepository;
         this.authorizationService = (authorizationService != null)
                 ? authorizationService
                 : new AuthorizationService();
+        this.vehicleRepository = vehicleRepository;
+    }
+
+    private void persistVehicleStatus(Vehicle vehicle) {
+        if (vehicleRepository != null && vehicle != null) {
+            vehicleRepository.update(vehicle);
+        }
     }
 
     public double calculateCost(Vehicle vehicle, LocalDate startDate, LocalDate expectedReturnDate) {
@@ -120,6 +134,7 @@ public class RentalService {
         rental.setStatus(RentalStatus.Active);
 
         vehicle.setVehicleStatus(VehicleStatus.Rented);
+        persistVehicleStatus(vehicle);
 
         if (rentalRepository != null) {
             rentalRepository.save(rental);
@@ -162,6 +177,7 @@ public class RentalService {
 
         if (rental.getVehicle() != null) {
             rental.getVehicle().setVehicleStatus(VehicleStatus.Available);
+            persistVehicleStatus(rental.getVehicle());
         }
 
         return rentalRepository.update(rental);
@@ -179,5 +195,55 @@ public class RentalService {
             return null;
         }
         return rentalRepository.findById(rentalId);
+    }
+
+    public boolean updateRental(String rentalId,
+                                LocalDate newStartDate,
+                                LocalDate newExpectedReturnDate) {
+        if (rentalId == null || newStartDate == null ||
+                newExpectedReturnDate == null ||
+                !newExpectedReturnDate.isAfter(newStartDate)) {
+            return false;
+        }
+
+        Rental rental = rentalRepository.findById(rentalId);
+        if (rental == null || rental.getStatus() != RentalStatus.Active ||
+                rental.getActualReturnDate() != null) {
+            return false;
+        }
+
+        rental.setStartDate(newStartDate);
+        rental.setExpectedReturnDate(newExpectedReturnDate);
+
+        double newCost = calculateCost(
+                rental.getVehicle(),
+                newStartDate,
+                newExpectedReturnDate
+        );
+
+        rental.setTotalCost(newCost);
+
+        return rentalRepository.update(rental);
+    }
+
+    public boolean cancelRental(String rentalId) {
+        if (rentalId == null || rentalRepository == null) {
+            return false;
+        }
+
+        Rental rental = rentalRepository.findById(rentalId);
+        if (rental == null || rental.getStatus() != RentalStatus.Active ||
+                rental.getActualReturnDate() != null) {
+            return false;
+        }
+
+        rental.setStatus(RentalStatus.Cancelled);
+
+        if (rental.getVehicle() != null) {
+            rental.getVehicle().setVehicleStatus(VehicleStatus.Available);
+            persistVehicleStatus(rental.getVehicle());
+        }
+
+        return rentalRepository.update(rental);
     }
 }
