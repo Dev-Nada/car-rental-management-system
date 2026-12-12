@@ -2,7 +2,6 @@ package model;
 
 import java.time.LocalDate;
 
-/** Summary of completed rentals whose start date is inside the selected period. */
 public class RevenueReport {
     private final LocalDate fromDate;
     private final LocalDate toDate;
