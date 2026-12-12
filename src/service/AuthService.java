@@ -3,10 +3,9 @@ import model.User;
 import java.util.*;
 
 public class AuthService {
+    
 private User currentUser;
-    private UserService userService;
-
-
+private UserService userService;
 
 public User login( String username, String password){
     this.currentUser = null;
@@ -63,6 +62,20 @@ public AuthService(UserService userService) {
     this.currentUser = null;
 }
  
-    
+    public List<User> getAllUsers() {
+    return userService.getAllUsers();
 }
 
+public void updateUser(int userid, User updatedUser) {
+    userService.updateUser(userid, updatedUser);
+}
+
+
+public void addUser(User user) {
+    userService.addUser(user);
+}
+
+public void deleteUser(int userid) {
+    userService.deleteUser(userid);
+}
+}
