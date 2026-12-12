@@ -1,9 +1,11 @@
-
 package ui;
 
 import model.User;
+import repository.VehicleRepository;
 import service.AuthService;
 import service.AuthorizationService;
+import service.VehicleAvailabilityService;
+import service.VehicleSearchService;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,13 +17,24 @@ public class EmployeeDashboard extends JFrame {
     private final User user;
     private final AuthService authService;
     private final AuthorizationService authorizationService;
+    private final VehicleRepository vehicleRepository;
+    private final VehicleSearchService vehicleSearchService;
+    private final VehicleAvailabilityService vehicleAvailabilityService;
 
-    public EmployeeDashboard(User user, AuthService authService,
-            AuthorizationService authorizationService) {
+    public EmployeeDashboard(
+            User user,
+            AuthService authService,
+            AuthorizationService authorizationService,
+            VehicleRepository vehicleRepository,
+            VehicleSearchService vehicleSearchService,
+            VehicleAvailabilityService vehicleAvailabilityService) {
 
         this.user = user;
         this.authService = authService;
         this.authorizationService = authorizationService;
+        this.vehicleRepository = vehicleRepository;
+        this.vehicleSearchService = vehicleSearchService;
+        this.vehicleAvailabilityService = vehicleAvailabilityService;
 
         setTitle("Car Rental System - Employee Dashboard");
         setSize(900, 550);
@@ -39,7 +52,6 @@ public class EmployeeDashboard extends JFrame {
         mainPanel.setBorder(
                 BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
-       
         JPanel headerPanel = new JPanel(new GridLayout(2, 1, 5, 5));
 
         JLabel titleLabel = new JLabel(
@@ -59,7 +71,6 @@ public class EmployeeDashboard extends JFrame {
 
         mainPanel.add(headerPanel, BorderLayout.NORTH);
 
-  
         JTabbedPane tabbedPane = new JTabbedPane();
 
         JPanel dashboardPanel = new JPanel(new BorderLayout(10, 10));
@@ -79,7 +90,6 @@ public class EmployeeDashboard extends JFrame {
         dashboardPanel.add(dashboardMessage, BorderLayout.CENTER);
 
         tabbedPane.addTab("Dashboard", dashboardPanel);
-
 
         if (authorizationService.canSearchVehicles(user)) {
             tabbedPane.addTab("Search Vehicles", searchPanel);
@@ -107,16 +117,19 @@ public class EmployeeDashboard extends JFrame {
 
         mainPanel.add(tabbedPane, BorderLayout.CENTER);
 
-    
         JButton logoutButton = new JButton("Logout");
 
         logoutButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-
                 authService.logout();
                 dispose();
-                new LoginFrame(authService, authorizationService);
+                new LoginFrame(
+                        authService,
+                        authorizationService,
+                        vehicleRepository,
+                        vehicleSearchService,
+                        vehicleAvailabilityService);
             }
         });
 
@@ -128,7 +141,6 @@ public class EmployeeDashboard extends JFrame {
         add(mainPanel);
     }
 
-    
     private JPanel createSectionPanel(String title) {
 
         JPanel panel = new JPanel(new BorderLayout(10, 10));
