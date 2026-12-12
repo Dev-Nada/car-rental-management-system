@@ -1,6 +1,5 @@
 package model;
 
-/** Read-only row data prepared for the vehicle status report. */
 public class VehicleReport {
     private final String vehicleId;
     private final String brand;
