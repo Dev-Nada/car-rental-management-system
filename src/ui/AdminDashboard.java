@@ -75,11 +75,15 @@ public AdminDashboard(
 
         titleLabel.setFont(new Font("Arial", Font.BOLD, 22));
 
+
+    
         JLabel welcomeLabel = new JLabel(
                 "Welcome, " + user.getUsername(),
                 SwingConstants.CENTER);
 
         welcomeLabel.setFont(new Font("Arial", Font.PLAIN, 15));
+        JPanel updateProfilePanel =
+        new UpdateProfilePanel(user, authService, welcomeLabel);
 
         headerPanel.add(titleLabel);
         headerPanel.add(welcomeLabel);
@@ -102,7 +106,9 @@ public AdminDashboard(
         dashboardPanel.add(dashboardMessage, BorderLayout.CENTER);
 
         tabbedPane.addTab("Dashboard", dashboardPanel);
-
+       if (authorizationService.canUpdateProfile(user)) {
+           tabbedPane.addTab("Update Profile", updateProfilePanel);
+}
         if (authorizationService.canManageUsers(user)) {
             tabbedPane.addTab("Manage Users", manageUsersPanel);
         }
