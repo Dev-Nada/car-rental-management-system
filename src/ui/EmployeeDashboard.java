@@ -92,6 +92,9 @@ public class EmployeeDashboard extends JFrame {
         JLabel welcomeLabel = new JLabel("Welcome, " + user.getUsername(), SwingConstants.CENTER);
         welcomeLabel.setFont(new Font("Arial", Font.PLAIN, 15));
 
+        JPanel updateProfilePanel =
+        new UpdateProfilePanel(user, authService, welcomeLabel);
+
         headerPanel.add(titleLabel);
         headerPanel.add(welcomeLabel);
         mainPanel.add(headerPanel, BorderLayout.NORTH);
@@ -245,6 +248,9 @@ public class EmployeeDashboard extends JFrame {
         );
 
         tabbedPane.addTab("Dashboard", dashboardPanel);
+        if (authorizationService.canUpdateProfile(user)) {
+         tabbedPane.addTab("Update Profile", updateProfilePanel);
+}
         if (authorizationService.canSearchVehicles(user)) {
             tabbedPane.addTab("Search Vehicles", searchPanel);
         }
