@@ -23,14 +23,14 @@ public class Main {
             @Override
             public void run() {
 
-                // Create Repositories
+        
                 UserRepository userRepository = new UserRepository();
                 VehicleRepository vehicleRepository = new VehicleRepository();
 
                 RentalRepository rentalRepository =
                         new RentalRepository(vehicleRepository, userRepository);
 
-                // Create Services
+         
                 UserService userService = new UserService(userRepository);
 
                 AuthService authService = new AuthService(userService);
