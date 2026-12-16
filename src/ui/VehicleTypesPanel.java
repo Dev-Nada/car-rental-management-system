@@ -127,6 +127,5 @@ public class VehicleTypesPanel extends JPanel {
         for (VehicleType t : vehicleService.getAllTypes()) {
             tableModel.addRow(new Object[] { t.getTypeId(), t.getTypeName() });
         }
-        ;
     }
 }

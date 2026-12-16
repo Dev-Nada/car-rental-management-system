@@ -51,7 +51,8 @@ public class ReportService {
 
     public List<RentalReport> getRentalsByVehicle(String vehicleId) {
         List<RentalReport> result = new ArrayList<>();
-        if (vehicleId == null || vehicleId.trim().isEmpty()) return result;
+        if (vehicleId == null || vehicleId.trim().isEmpty())
+            return result;
         for (Rental rental : rentalRepository.getAll()) {
             if (rental.getVehicle() != null && vehicleId.equals(rental.getVehicle().getId())) {
                 result.add(toRentalReport(rental));
@@ -73,7 +74,6 @@ public class ReportService {
         return result;
     }
 
-    /** Revenue includes Completed rentals whose start date falls within the selected period. */
     public RevenueReport getRevenueReport(LocalDate from, LocalDate to) {
         validatePeriod(from, to);
         int count = 0;
@@ -102,7 +102,9 @@ public class ReportService {
     }
 
     private void validatePeriod(LocalDate from, LocalDate to) {
-        if (from == null || to == null) throw new IllegalArgumentException("Both dates are required.");
-        if (from.isAfter(to)) throw new IllegalArgumentException("From date must be before or equal to To date.");
+        if (from == null || to == null)
+            throw new IllegalArgumentException("Both dates are required.");
+        if (from.isAfter(to))
+            throw new IllegalArgumentException("From date must be before or equal to To date.");
     }
 }

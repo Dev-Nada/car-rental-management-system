@@ -1,4 +1,3 @@
-
 package ui;
 
 import model.User;
@@ -31,58 +30,70 @@ public class LoginFrame extends JFrame {
     private JButton loginButton;
     private JLabel messageLabel;
 
+    private static VehicleService savedVehicleService;
+    private static ReportService savedReportService;
+    private static RentalService savedRentalService;
 
-public LoginFrame(AuthService authService,
-        AuthorizationService authorizationService,
-        VehicleRepository vehicleRepository,
-        VehicleSearchService vehicleSearchService,
-        VehicleAvailabilityService vehicleAvailabilityService,
-        VehicleService vehicleService) {
+    public LoginFrame(AuthService authService,
+            AuthorizationService authorizationService,
+            VehicleRepository vehicleRepository,
+            VehicleSearchService vehicleSearchService,
+            VehicleAvailabilityService vehicleAvailabilityService,
+            VehicleService vehicleService) {
 
-    this(authService, authorizationService, vehicleRepository,
-            vehicleSearchService, vehicleAvailabilityService,
-            vehicleService, null, null);
-}
+        this(authService, authorizationService, vehicleRepository,
+                vehicleSearchService, vehicleAvailabilityService,
+                vehicleService, null, null);
+    }
 
-public LoginFrame(AuthService authService,
-        AuthorizationService authorizationService,
-        VehicleRepository vehicleRepository,
-        VehicleSearchService vehicleSearchService,
-        VehicleAvailabilityService vehicleAvailabilityService,
-        VehicleService vehicleService,
-        ReportService reportService) {
+    public LoginFrame(AuthService authService,
+            AuthorizationService authorizationService,
+            VehicleRepository vehicleRepository,
+            VehicleSearchService vehicleSearchService,
+            VehicleAvailabilityService vehicleAvailabilityService,
+            VehicleService vehicleService,
+            ReportService reportService) {
 
-    this(authService, authorizationService, vehicleRepository,
-            vehicleSearchService, vehicleAvailabilityService,
-            vehicleService, reportService, null);
-}
+        this(authService, authorizationService, vehicleRepository,
+                vehicleSearchService, vehicleAvailabilityService,
+                vehicleService, reportService, null);
+    }
 
-public LoginFrame(AuthService authService,
-        AuthorizationService authorizationService,
-        VehicleRepository vehicleRepository,
-        VehicleSearchService vehicleSearchService,
-        VehicleAvailabilityService vehicleAvailabilityService,
-        VehicleService vehicleService,
-        ReportService reportService,
-        RentalService rentalService) {
+    public LoginFrame(AuthService authService,
+            AuthorizationService authorizationService,
+            VehicleRepository vehicleRepository,
+            VehicleSearchService vehicleSearchService,
+            VehicleAvailabilityService vehicleAvailabilityService,
+            VehicleService vehicleService,
+            ReportService reportService,
+            RentalService rentalService) {
 
-    this.authService = authService;
-    this.rentalService = rentalService;
-    this.authorizationService = authorizationService;
-    this.vehicleRepository = vehicleRepository;
-    this.vehicleSearchService = vehicleSearchService;
-    this.vehicleAvailabilityService = vehicleAvailabilityService;
-    this.vehicleService = vehicleService;
-    this.reportService = reportService;
+        this.authService = authService;
+        if (rentalService != null) {
+            savedRentalService = rentalService;
+        }
+        this.rentalService = savedRentalService;
+        this.authorizationService = authorizationService;
+        this.vehicleRepository = vehicleRepository;
+        this.vehicleSearchService = vehicleSearchService;
+        this.vehicleAvailabilityService = vehicleAvailabilityService;
+        if (vehicleService != null) {
+            savedVehicleService = vehicleService;
+        }
+        this.vehicleService = savedVehicleService;
+        if (reportService != null) {
+            savedReportService = reportService;
+        }
+        this.reportService = savedReportService;
 
-    setTitle("Car Rental System - Login");
-    setSize(450, 400);
-    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    setLocationRelativeTo(null);
+        setTitle("Car Rental System - Login");
+        setSize(450, 400);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
 
-    createComponents();
-    setVisible(true);
-}
+        createComponents();
+        setVisible(true);
+    }
 
     private void handleLogin() {
         String username = usernameField.getText().trim();
@@ -90,69 +101,38 @@ public LoginFrame(AuthService authService,
 
         User user = authService.login(username, password);
 
-        if (user != null) {
-            messageLabel.setText("Login successful!");
-
-            if (authorizationService.isAdmin(user)) {
-                new AdminDashboard(
-                        user,
-                        authService,
-                        authorizationService,
-                        vehicleRepository,
-                        vehicleSearchService,
-                        vehicleAvailabilityService,
-                        vehicleService,
-                        reportService
-                );
-                dispose();
-
-            } else if (authorizationService.isEmployee(user)) {
-               new EmployeeDashboard(
-    user,
-    authService,
-    authorizationService,
-    vehicleRepository,
-    vehicleSearchService,
-    vehicleAvailabilityService,
-    rentalService
-);
-                dispose();
-
-            } else if (authorizationService.isCustomer(user)) {
-
-    System.out.println("Customer branch reached!");
-
-    try {
-        CustomerDashboard dashboard = new CustomerDashboard(
-                user,
-                authService,
-                authorizationService,
-                vehicleRepository,
-                vehicleSearchService,
-                vehicleAvailabilityService
-        );
-
-        System.out.println("Customer Dashboard created!");
-
-        dashboard.setVisible(true);
-        dispose();
-
-    } catch (Exception ex) {
-        ex.printStackTrace();
-
-        JOptionPane.showMessageDialog(
-                this,
-                ex.toString(),
-                "Customer Dashboard Error",
-                JOptionPane.ERROR_MESSAGE
-        );
-    }
-}else {
-                messageLabel.setText("No dashboard assigned for this user role.");
-            }
-
-        } else {
+        if (user == null) {
             messageLabel.setText("Invalid username or password!");
+            return;
+        }
+
+        messageLabel.setText("Login successful!");
+
+        if (authorizationService.isAdmin(user)) {
+            new AdminDashboard(user, authService, authorizationService,
+                    vehicleRepository, vehicleSearchService,
+                    vehicleAvailabilityService, vehicleService, reportService);
+            dispose();
+
+        } else if (authorizationService.isEmployee(user)) {
+            new EmployeeDashboard(user, authService, authorizationService,
+                    vehicleRepository, vehicleSearchService,
+                    vehicleAvailabilityService, rentalService);
+            dispose();
+
+        } else if (authorizationService.isCustomer(user)) {
+            try {
+                new CustomerDashboard(user, authService, authorizationService,
+                        vehicleRepository, vehicleSearchService,
+                        vehicleAvailabilityService);
+                dispose();
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                JOptionPane.showMessageDialog(this, ex.toString(),
+                        "Customer Dashboard Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } else {
+            messageLabel.setText("No dashboard assigned for this user role.");
         }
     }
 
@@ -166,14 +146,12 @@ public LoginFrame(AuthService authService,
         JPanel usernamePanel = new JPanel(new GridLayout(1, 2, 10, 0));
         JLabel usernameLabel = new JLabel("username: ");
         usernameField = new JTextField();
-
         usernamePanel.add(usernameLabel);
         usernamePanel.add(usernameField);
 
         JPanel passwordPanel = new JPanel(new GridLayout(1, 2, 10, 0));
         JLabel passwordLabel = new JLabel("password: ");
         passwordField = new JPasswordField();
-
         passwordPanel.add(passwordLabel);
         passwordPanel.add(passwordField);
 

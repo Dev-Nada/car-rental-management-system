@@ -35,10 +35,10 @@ public class RentalManagementPanel extends JPanel {
     private final JTable rentalsTable;
 
     public RentalManagementPanel(RentalService rentalService,
-                                 AuthorizationService authorizationService,
-                                 User currentUser,
-                                 List<Customer> customers,
-                                 List<Vehicle> vehicles) {
+            AuthorizationService authorizationService,
+            User currentUser,
+            List<Customer> customers,
+            List<Vehicle> vehicles) {
         this.rentalService = rentalService;
         this.currentUser = currentUser;
 
@@ -122,7 +122,8 @@ public class RentalManagementPanel extends JPanel {
             double cost = rentalService.calculateCost(vehicle, start, expectedReturn);
             costValueLabel.setText(String.format("%.2f", cost));
         } catch (DateTimeParseException ex) {
-            JOptionPane.showMessageDialog(this, "Invalid date format. Use YYYY-MM-DD.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Invalid date format. Use YYYY-MM-DD.", "Error",
+                    JOptionPane.ERROR_MESSAGE);
         } catch (IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -148,8 +149,7 @@ public class RentalManagementPanel extends JPanel {
                         this,
                         "Could not create rental. Check ID, vehicle availability, or overlapping dates.",
                         "Error",
-                        JOptionPane.ERROR_MESSAGE
-                );
+                        JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
@@ -157,7 +157,8 @@ public class RentalManagementPanel extends JPanel {
             refreshData();
             JOptionPane.showMessageDialog(this, "Rental created.");
         } catch (DateTimeParseException ex) {
-            JOptionPane.showMessageDialog(this, "Invalid date format. Use YYYY-MM-DD.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Invalid date format. Use YYYY-MM-DD.", "Error",
+                    JOptionPane.ERROR_MESSAGE);
         } catch (SecurityException | IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -183,7 +184,7 @@ public class RentalManagementPanel extends JPanel {
                     ? r.getStatus()
                     : (r.getActualReturnDate() != null ? RentalStatus.Completed : RentalStatus.Active);
 
-            tableModel.addRow(new Object[]{
+            tableModel.addRow(new Object[] {
                     r.getRentalId(),
                     customerId,
                     vehicleId,

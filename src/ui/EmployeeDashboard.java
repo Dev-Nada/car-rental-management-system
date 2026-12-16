@@ -69,7 +69,7 @@ public class EmployeeDashboard extends JFrame {
                     ? vehicleAvailabilityService.isAvailable(v.getId())
                     : (v.getVehicleStatus() != null && "Available".equalsIgnoreCase(v.getVehicleStatus().name()));
             if (available) {
-                availabilityModel.addRow(new Object[]{
+                availabilityModel.addRow(new Object[] {
                         v.getId(),
                         v.getBrand(),
                         v.getModel(),
@@ -92,8 +92,7 @@ public class EmployeeDashboard extends JFrame {
         JLabel welcomeLabel = new JLabel("Welcome, " + user.getUsername(), SwingConstants.CENTER);
         welcomeLabel.setFont(new Font("Arial", Font.PLAIN, 15));
 
-        JPanel updateProfilePanel =
-        new UpdateProfilePanel(user, authService, welcomeLabel);
+        JPanel updateProfilePanel = new UpdateProfilePanel(user, authService, welcomeLabel);
 
         headerPanel.add(titleLabel);
         headerPanel.add(welcomeLabel);
@@ -113,8 +112,7 @@ public class EmployeeDashboard extends JFrame {
                 vehicleSearchService,
                 vehicleAvailabilityService,
                 authorizationService,
-                user
-        );
+                user);
 
         JPanel availabilityPanel = new JPanel(new BorderLayout(10, 10));
         availabilityPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -122,7 +120,7 @@ public class EmployeeDashboard extends JFrame {
         JLabel availabilityTitle = new JLabel("Available Vehicles", SwingConstants.CENTER);
         availabilityTitle.setFont(new Font("Arial", Font.BOLD, 18));
 
-        String[] availabilityColumns = {"ID", "Brand", "Model", "Year", "Daily Price", "Status"};
+        String[] availabilityColumns = { "ID", "Brand", "Model", "Year", "Daily Price", "Status" };
         availabilityModel = new DefaultTableModel(availabilityColumns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -157,8 +155,7 @@ public class EmployeeDashboard extends JFrame {
                 authorizationService,
                 user,
                 customers,
-                vehicles
-        );
+                vehicles);
 
         JPanel manageRentalPanel = new JPanel(new BorderLayout(10, 10));
         manageRentalPanel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
@@ -194,8 +191,7 @@ public class EmployeeDashboard extends JFrame {
                 boolean success = rentalService.updateRental(id, start, expected);
                 JOptionPane.showMessageDialog(
                         this,
-                        success ? "Rental updated successfully!" : "Rental not found or cannot be updated."
-                );
+                        success ? "Rental updated successfully!" : "Rental not found or cannot be updated.");
                 if (success) {
                     rentalIdField.setText("");
                     startDateField.setText("");
@@ -217,14 +213,12 @@ public class EmployeeDashboard extends JFrame {
                     this,
                     "Are you sure you want to cancel this rental?",
                     "Confirm Cancellation",
-                    JOptionPane.YES_NO_OPTION
-            );
+                    JOptionPane.YES_NO_OPTION);
             if (choice == JOptionPane.YES_OPTION) {
                 boolean success = rentalService.cancelRental(id);
                 JOptionPane.showMessageDialog(
                         this,
-                        success ? "Rental cancelled successfully!" : "Rental not found or cannot be cancelled."
-                );
+                        success ? "Rental cancelled successfully!" : "Rental not found or cannot be cancelled.");
                 if (success) {
                     rentalIdField.setText("");
                     startDateField.setText("");
@@ -244,13 +238,12 @@ public class EmployeeDashboard extends JFrame {
                 vehicleSearchService,
                 vehicleAvailabilityService,
                 authorizationService,
-                user
-        );
+                user);
 
         tabbedPane.addTab("Dashboard", dashboardPanel);
         if (authorizationService.canUpdateProfile(user)) {
-         tabbedPane.addTab("Update Profile", updateProfilePanel);
-}
+            tabbedPane.addTab("Update Profile", updateProfilePanel);
+        }
         if (authorizationService.canSearchVehicles(user)) {
             tabbedPane.addTab("Search Vehicles", searchPanel);
         }
@@ -272,7 +265,8 @@ public class EmployeeDashboard extends JFrame {
 
         tabbedPane.addChangeListener(e -> {
             int idx = tabbedPane.getSelectedIndex();
-            if (idx < 0) return;
+            if (idx < 0)
+                return;
             String title = tabbedPane.getTitleAt(idx);
             if ("Availability".equals(title)) {
                 reloadAvailabilityTable();
@@ -299,8 +293,7 @@ public class EmployeeDashboard extends JFrame {
                     vehicleAvailabilityService,
                     null,
                     null,
-                    rentalService
-            );
+                    rentalService);
         });
 
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));

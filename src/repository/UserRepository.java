@@ -47,24 +47,23 @@ public class UserRepository {
                     continue;
                 }
 
-                String[] data = line.split(",");
+                String[] data = line.split(",", -1);
                 for (int i = 0; i < data.length; i++) {
-                    data[i] = data[i].trim();
+                    data[i] = data[i].trim().replace("%2C", ",").replace("%25", "%");
                 }
 
                 try {
                     if (data.length == 7) {
-                        Employee employee = new Employee(
+                        users.add(new Employee(
                                 data[1],
                                 Integer.parseInt(data[0]),
                                 data[2],
                                 data[3],
                                 Double.parseDouble(data[4]),
                                 LocalDate.parse(data[5]),
-                                LocalDate.parse(data[6]));
-                        users.add(employee);
+                                LocalDate.parse(data[6])));
                     } else if (data.length == 8) {
-                        Customer customer = new Customer(
+                        users.add(new Customer(
                                 data[1],
                                 Integer.parseInt(data[0]),
                                 data[2],
@@ -72,15 +71,13 @@ public class UserRepository {
                                 data[4],
                                 data[5],
                                 data[6],
-                                Integer.parseInt(data[7]));
-                        users.add(customer);
+                                Integer.parseInt(data[7])));
                     } else if (data.length == 4) {
-                        User user = new User(
+                        users.add(new User(
                                 data[1],
                                 Integer.parseInt(data[0]),
                                 data[2],
-                                data[3]);
-                        users.add(user);
+                                data[3]));
                     }
                 } catch (NumberFormatException | DateTimeParseException | IndexOutOfBoundsException e) {
                     System.out.println("Skipping invalid user record: " + line);
@@ -103,8 +100,8 @@ public class UserRepository {
                 if (user instanceof Employee) {
                     Employee employee = (Employee) user;
                     writer.println(user.getUserid() + ","
-                            + user.getUsername() + ","
-                            + user.getPassword() + ","
+                            + encode(user.getUsername()) + ","
+                            + encode(user.getPassword()) + ","
                             + user.getRole() + ","
                             + employee.getSalary() + ","
                             + employee.getHireDate() + ","
@@ -112,23 +109,27 @@ public class UserRepository {
                 } else if (user instanceof Customer) {
                     Customer customer = (Customer) user;
                     writer.println(user.getUserid() + ","
-                            + user.getUsername() + ","
-                            + user.getPassword() + ","
+                            + encode(user.getUsername()) + ","
+                            + encode(user.getPassword()) + ","
                             + user.getRole() + ","
-                            + customer.getPhoneNumber() + ","
-                            + customer.getAddress() + ","
-                            + customer.getDrivingLicense() + ","
+                            + encode(customer.getPhoneNumber()) + ","
+                            + encode(customer.getAddress()) + ","
+                            + encode(customer.getDrivingLicense()) + ","
                             + customer.getNumberOfRentals());
                 } else {
                     writer.println(user.getUserid() + ","
-                            + user.getUsername() + ","
-                            + user.getPassword() + ","
+                            + encode(user.getUsername()) + ","
+                            + encode(user.getPassword()) + ","
                             + user.getRole());
                 }
             }
         } catch (FileNotFoundException e) {
             System.out.println("Error saving users.");
         }
+    }
+
+    private String encode(String value) {
+        return value == null ? "" : value.replace("%", "%25").replace(",", "%2C");
     }
 
     public void addUser(User user) {

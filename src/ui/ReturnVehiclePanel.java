@@ -13,8 +13,7 @@ public class ReturnVehiclePanel extends JPanel {
     private final RentalService rentalService;
 
     private final JTextField rentalIdField = new JTextField(15);
-    private final JTextField returnDateField =
-            new JTextField(LocalDate.now().toString(), 15);
+    private final JTextField returnDateField = new JTextField(LocalDate.now().toString(), 15);
 
     public ReturnVehiclePanel(RentalService rentalService) {
 
@@ -25,8 +24,7 @@ public class ReturnVehiclePanel extends JPanel {
 
         JLabel title = new JLabel(
                 "Return Vehicle",
-                SwingConstants.CENTER
-        );
+                SwingConstants.CENTER);
 
         JPanel formPanel = new JPanel(new GridLayout(3, 2, 10, 10));
 
@@ -59,30 +57,25 @@ public class ReturnVehiclePanel extends JPanel {
         }
 
         try {
-            LocalDate returnDate =
-                    LocalDate.parse(returnDateField.getText().trim());
+            LocalDate returnDate = LocalDate.parse(returnDateField.getText().trim());
 
-            boolean success =
-                    rentalService.returnVehicle(rentalId, returnDate);
+            boolean success = rentalService.returnVehicle(rentalId, returnDate);
 
             if (success) {
                 JOptionPane.showMessageDialog(
                         this,
-                        "Vehicle returned successfully!"
-                );
+                        "Vehicle returned successfully!");
                 clearFields();
             } else {
                 JOptionPane.showMessageDialog(
                         this,
-                        "Rental not found or could not be updated."
-                );
+                        "Rental not found or could not be updated.");
             }
 
         } catch (DateTimeParseException ex) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Invalid date. Use yyyy-mm-dd."
-            );
+                    "Invalid date. Use yyyy-mm-dd.");
         }
     }
 

@@ -83,8 +83,7 @@ public class UpdateProfilePanel extends JPanel {
                     user.getRole(),
                     employee.getSalary(),
                     employee.getHireDate(),
-                    employee.getBirthDate()
-            );
+                    employee.getBirthDate());
 
         } else {
 
@@ -92,8 +91,7 @@ public class UpdateProfilePanel extends JPanel {
                     username,
                     user.getUserid(),
                     password,
-                    user.getRole()
-            );
+                    user.getRole());
         }
 
         authService.updateUser(user.getUserid(), updatedUser);

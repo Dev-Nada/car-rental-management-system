@@ -84,8 +84,7 @@ public class VehicleSearchPanel extends JPanel {
         bottomPanel.add(new JLabel("Update Selected Status:"));
         bottomPanel.add(newStatusCombo);
         bottomPanel.add(updateStatusButton);
-        newStatusCombo.setEnabled(canUpdate);
-        updateStatusButton.setEnabled(canUpdate);
+        bottomPanel.setVisible(canUpdate);
 
         JPanel topContainer = new JPanel(new BorderLayout());
         topContainer.add(filterPanel, BorderLayout.CENTER);

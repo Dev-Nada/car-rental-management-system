@@ -49,9 +49,12 @@ public class User {
         this.role = role;
     }
 
-    public boolean checkPassword(String password) {
-        return this.password != null && this.password.equals(password);
-
+    @Override
+    public String toString() {
+        return userid + " - " + username;
     }
 
+    public boolean checkPassword(String password) {
+        return this.password != null && this.password.equals(password);
+    }
 }

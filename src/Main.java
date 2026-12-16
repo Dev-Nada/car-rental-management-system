@@ -1,4 +1,3 @@
-
 import repository.UserRepository;
 import repository.VehicleRepository;
 import repository.RentalRepository;
@@ -17,56 +16,47 @@ import ui.LoginFrame;
 
 public class Main {
 
-    public static void main(String[] args) {
+        public static void main(String[] args) {
 
-        SwingUtilities.invokeLater(new Runnable() {
-            @Override
-            public void run() {
+                SwingUtilities.invokeLater(new Runnable() {
+                        @Override
+                        public void run() {
 
-        
-                UserRepository userRepository = new UserRepository();
-                VehicleRepository vehicleRepository = new VehicleRepository();
+                                UserRepository userRepository = new UserRepository();
+                                VehicleRepository vehicleRepository = new VehicleRepository();
 
-                RentalRepository rentalRepository =
-                        new RentalRepository(vehicleRepository, userRepository);
+                                RentalRepository rentalRepository = new RentalRepository(vehicleRepository,
+                                                userRepository);
 
-         
-                UserService userService = new UserService(userRepository);
+                                UserService userService = new UserService(userRepository);
 
-                AuthService authService = new AuthService(userService);
+                                AuthService authService = new AuthService(userService);
 
-                AuthorizationService authorizationService =
-                        new AuthorizationService();
+                                AuthorizationService authorizationService = new AuthorizationService();
 
-                VehicleService vehicleService =
-                        new VehicleService(vehicleRepository);
+                                VehicleService vehicleService = new VehicleService(vehicleRepository);
 
-                VehicleSearchService vehicleSearchService =
-                        new VehicleSearchService(vehicleRepository);
+                                VehicleSearchService vehicleSearchService = new VehicleSearchService(vehicleRepository);
 
-                VehicleAvailabilityService vehicleAvailabilityService =
-                        new VehicleAvailabilityService(
-                                vehicleRepository,
-                                authorizationService
-                        );
+                                VehicleAvailabilityService vehicleAvailabilityService = new VehicleAvailabilityService(
+                                                vehicleRepository,
+                                                authorizationService);
 
-                ReportService reportService =
-                        new ReportService(rentalRepository, vehicleRepository);
-                        
-                        RentalService rentalService =
-        new RentalService(rentalRepository, authorizationService, vehicleRepository);
+                                ReportService reportService = new ReportService(rentalRepository, vehicleRepository);
 
-            new LoginFrame(
-        authService,
-        authorizationService,
-        vehicleRepository,
-        vehicleSearchService,
-        vehicleAvailabilityService,
-        vehicleService,
-        reportService,
-        rentalService
-);
-    }
-        });
-    }
+                                RentalService rentalService = new RentalService(rentalRepository, authorizationService,
+                                                vehicleRepository, userRepository);
+
+                                new LoginFrame(
+                                                authService,
+                                                authorizationService,
+                                                vehicleRepository,
+                                                vehicleSearchService,
+                                                vehicleAvailabilityService,
+                                                vehicleService,
+                                                reportService,
+                                                rentalService);
+                        }
+                });
+        }
 }

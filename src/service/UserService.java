@@ -12,9 +12,9 @@ public class UserService {
     }
 
     public void addUser(User user) {
-        
+
         userRepository.addUser(user);
-        
+
     }
 
     public User searchUser(int userid) {
@@ -26,18 +26,17 @@ public class UserService {
         return user;
     }
 
-    public void updateUser(int userid,User updatedUser){
+    public void updateUser(int userid, User updatedUser) {
 
         userRepository.updateUser(userid, updatedUser);
-        
+
     }
-    
-    public void deleteUser(int userid){
+
+    public void deleteUser(int userid) {
         userRepository.deleteUser(userid);
     }
 
-    public List<User> getAllUsers(){
+    public List<User> getAllUsers() {
         return userRepository.getAll();
     }
 }
-

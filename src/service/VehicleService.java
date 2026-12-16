@@ -1,6 +1,7 @@
 package service;
 
 import model.*;
+import repository.FileManager;
 import repository.VehicleRepository;
 import java.util.*;
 
@@ -32,7 +33,20 @@ public class VehicleService {
         Vehicle v = repository.findById(id);
         if (v == null || v.getVehicleStatus() == VehicleStatus.Rented)
             throw new IllegalArgumentException("Cannot delete vehicle.");
+        if (hasRentals(id))
+            throw new IllegalArgumentException("Cannot delete a vehicle that has rental records.");
         repository.delete(id);
+    }
+
+    private boolean hasRentals(String vehicleId) {
+        if (!FileManager.fileExists("rentals.txt"))
+            return false;
+        for (String line : FileManager.readAllLines("rentals.txt")) {
+            String[] p = line.split("\\|");
+            if (p.length > 2 && p[2].trim().equals(vehicleId))
+                return true;
+        }
+        return false;
     }
 
     public List<Vehicle> getAllVehicles() {
@@ -72,7 +86,7 @@ public class VehicleService {
 
     public void deleteVehicleType(String id) {
         for (Vehicle v : repository.getAll())
-            if (v.getVehicleType().getTypeId().equals(id))
+            if (v.getVehicleType() != null && v.getVehicleType().getTypeId().equals(id))
                 throw new IllegalArgumentException("Type is in use.");
         repository.deleteType(id);
     }

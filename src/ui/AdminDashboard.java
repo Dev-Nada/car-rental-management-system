@@ -24,42 +24,42 @@ public class AdminDashboard extends JFrame {
     private final VehicleAvailabilityService vehicleAvailabilityService;
     private final VehicleService vehicleService;
     private ReportService reportService;
-public AdminDashboard(User user, AuthService authService,
-        AuthorizationService authorizationService) {
 
-    this(user, authService, authorizationService,
-            null, null, null, null, null);
-}
+    public AdminDashboard(User user, AuthService authService,
+            AuthorizationService authorizationService) {
 
-public AdminDashboard(
-        User user,
-        AuthService authService,
-        AuthorizationService authorizationService,
-        VehicleRepository vehicleRepository,
-        VehicleSearchService vehicleSearchService,
-        VehicleAvailabilityService vehicleAvailabilityService,
-        VehicleService vehicleService,
-        ReportService reportService) {
+        this(user, authService, authorizationService,
+                null, null, null, null, null);
+    }
 
-    this.user = user;
-    this.vehicleService = vehicleService;
-    this.authService = authService;
-    this.authorizationService = authorizationService;
-    this.vehicleRepository = vehicleRepository;
-    this.vehicleSearchService = vehicleSearchService;
-    this.vehicleAvailabilityService = vehicleAvailabilityService;
-    this.reportService = reportService;
+    public AdminDashboard(
+            User user,
+            AuthService authService,
+            AuthorizationService authorizationService,
+            VehicleRepository vehicleRepository,
+            VehicleSearchService vehicleSearchService,
+            VehicleAvailabilityService vehicleAvailabilityService,
+            VehicleService vehicleService,
+            ReportService reportService) {
 
-    setTitle("Car Rental System - Admin Dashboard");
-    setSize(900, 550);
-    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    setLocationRelativeTo(null);
+        this.user = user;
+        this.vehicleService = vehicleService;
+        this.authService = authService;
+        this.authorizationService = authorizationService;
+        this.vehicleRepository = vehicleRepository;
+        this.vehicleSearchService = vehicleSearchService;
+        this.vehicleAvailabilityService = vehicleAvailabilityService;
+        this.reportService = reportService;
 
-    createComponents();
+        setTitle("Car Rental System - Admin Dashboard");
+        setSize(900, 550);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
 
-    setVisible(true);
-}
+        createComponents();
 
+        setVisible(true);
+    }
 
     private void createComponents() {
 
@@ -75,15 +75,12 @@ public AdminDashboard(
 
         titleLabel.setFont(new Font("Arial", Font.BOLD, 22));
 
-
-    
         JLabel welcomeLabel = new JLabel(
                 "Welcome, " + user.getUsername(),
                 SwingConstants.CENTER);
 
         welcomeLabel.setFont(new Font("Arial", Font.PLAIN, 15));
-        JPanel updateProfilePanel =
-        new UpdateProfilePanel(user, authService, welcomeLabel);
+        JPanel updateProfilePanel = new UpdateProfilePanel(user, authService, welcomeLabel);
 
         headerPanel.add(titleLabel);
         headerPanel.add(welcomeLabel);
@@ -106,9 +103,9 @@ public AdminDashboard(
         dashboardPanel.add(dashboardMessage, BorderLayout.CENTER);
 
         tabbedPane.addTab("Dashboard", dashboardPanel);
-       if (authorizationService.canUpdateProfile(user)) {
-           tabbedPane.addTab("Update Profile", updateProfilePanel);
-}
+        if (authorizationService.canUpdateProfile(user)) {
+            tabbedPane.addTab("Update Profile", updateProfilePanel);
+        }
         if (authorizationService.canManageUsers(user)) {
             tabbedPane.addTab("Manage Users", manageUsersPanel);
         }
@@ -135,14 +132,14 @@ public AdminDashboard(
 
                 authService.logout();
                 dispose();
-             new LoginFrame(
-        authService,
-        authorizationService,
-        vehicleRepository,
-        vehicleSearchService,
-        vehicleAvailabilityService,
-        vehicleService,
-        reportService);
+                new LoginFrame(
+                        authService,
+                        authorizationService,
+                        vehicleRepository,
+                        vehicleSearchService,
+                        vehicleAvailabilityService,
+                        vehicleService,
+                        reportService);
             }
         });
 
@@ -153,6 +150,5 @@ public AdminDashboard(
 
         add(mainPanel);
     }
-
 
 }
