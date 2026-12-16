@@ -15,7 +15,6 @@ import model.VehicleType;
 import repository.RentalRepository;
 import repository.VehicleRepository;
 
-/** Contains report calculations and filtering; it does not create or modify rentals. */
 public class ReportService {
     private final RentalRepository rentalRepository;
     private final VehicleRepository vehicleRepository;
@@ -28,7 +27,6 @@ public class ReportService {
         this.vehicleRepository = vehicleRepository;
     }
 
-    /** Filters by rental start date; both boundary dates are included. */
     public List<RentalReport> getRentalsByDate(LocalDate from, LocalDate to) {
         validatePeriod(from, to);
         List<RentalReport> result = new ArrayList<>();
